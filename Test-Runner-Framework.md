@@ -20,6 +20,10 @@ The framework supports by a list of test types that are referred to as
 
 The independent release test types and their definitions are still evolving. The goal of `Test Runner Framework` is to meet the requirements of all test types.
 
+# Developers Guide
+
+* [[Installing Test Runner Framework|Installing Test Runner Framework]]
+
 * [[Test Configuration|Test Configuration]]
 
 **Component Version Identification**
