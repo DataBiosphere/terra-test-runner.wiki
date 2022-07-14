@@ -1,10 +1,24 @@
 # Introduction
 
-In a nutshell, `Test Runner Framework` makes it easy for developers to write and automate test cases with simple configurations. It works with build automation tools for `Java`
+In a nutshell, `Test Runner Framework` makes it easy for developers to write and automate test cases with simple configurations. It is a common test framework that works well with build automation tools for `Java`
 
 * Gradle
 * Maven
 * sbt
+
+Many tasks in `Test Runner Framework` are automated to save developers' time. 
+
+* Collection of test results and their visualization in [Test Runner Dashboard](https://trdash.dsp-eng-tools.broadinstitute.org/).
+* Collecting build statistics (commits, dependencies, versions).
+* Collecting CI/CD pipelines info (workflows, job runs).
+
+The framework supports by a list of test types that are referred to as
+
+* Integration
+* Performance
+* Resiliency
+
+The independent release test types and their definitions are still evolving. The goal of `Test Runner Framework` is to meet the requirements of all test types.
 
 * [[Test Configuration|Test Configuration]]
 
