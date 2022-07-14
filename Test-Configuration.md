@@ -1,4 +1,4 @@
-* [Add a new test configuration](#add-new-test-config)
+* [Add a new test configuration](#add-a-new-test-configuration)
 
 ---
 
