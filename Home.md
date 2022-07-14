@@ -1,5 +1,7 @@
 # Guides & Docs
 
+* [[Test Configuration|Test Configuration]]
+
 **Component Version Identification**
 
 To standardize a method to render component versions for test results reporting, a `ConfigMap` generated from `terra-helmfile` will be used by TestRunner Library to obtain _MCTerra_ component versions for test results reporting. The generated `ConfigMap` contains both `chartVersion` and `appVersion` fields that defines the unique state of a service.
