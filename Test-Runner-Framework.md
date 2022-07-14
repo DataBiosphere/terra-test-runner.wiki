@@ -1,5 +1,11 @@
 # Introduction
 
+In a nutshell, `Test Runner Framework` makes it easy for developers to write and automate test cases with simple configurations. It works with build automation tools for `Java`
+
+* Gradle
+* Maven
+* sbt
+
 * [[Test Configuration|Test Configuration]]
 
 **Component Version Identification**
