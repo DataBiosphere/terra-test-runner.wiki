@@ -12,5 +12,6 @@ The `Test Runner Framework` contains a `Gradle Plugin` implementation to provide
 
 | Task Name | Gradle Command | Maven Command | Sbt Command |
 |-----------|----------------|---------------|-------------|
+| RunTest   | <pre>runTest --args="suites/FullIntegration.json /tmp"</pre | | |
 
 
