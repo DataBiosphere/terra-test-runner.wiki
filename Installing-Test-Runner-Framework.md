@@ -2,9 +2,4 @@ The `Test Runner Framework` can be installed through dependency declaration in t
 
 |Build Tool|Dependency Declaration|
 |----------|----------------------|
-|Maven     | <pre><dependency>
-    <groupId>bio.terra</groupId>
-    <artifactId>terra-test-runner</artifactId>
-    <version>0.1.6-20220713.142235-2</version>
-    <type>module</type>
-</dependency></pre>                     |
+|Maven     | <pre>&lt;dependency&gt;<br>&lt;groupId&gt;bio.terra&lt;/groupId&gt;<br>&lt;artifactId&gt;terra-test-runner&lt;/artifactId&gt;<br>&lt;version&gt;0.1.6-20220713.142235-2&lt;/version&gt;<br>&lt;type&gt;module&lt;/type&gt;<br>&lt;/dependency&gt;</pre> |
