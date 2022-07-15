@@ -10,8 +10,9 @@ The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Tes
 
 The `Test Runner Framework` contains a `Gradle Plugin` implementation to provide a succinct way of launching useful tasks when using `Gradle` build tool CLI. Plugins for other build tools will be available in the future. The `Test Runner Framework Plugin` supports the following tasks
 
-| Task Name | Gradle Command | Maven Command | Sbt Command |
-|-----------|----------------|---------------|-------------|
-| RunTest   | <pre>runTest --args="suites/FullIntegration.json /tmp"</pre | | |
+| Task Name | Description | Gradle | Maven | Sbt |
+|-----------|-------------|--------|-------|-----|
+| RunTest   | Launch Test Runner | <pre>./gradlew runTest --args="suites/FullIntegration.json /tmp"</pre> | | |
+| PrintHelp | Output available task list to console | <pre>./gralew printHelp</pre> | | |
 
 
