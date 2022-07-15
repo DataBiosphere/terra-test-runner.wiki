@@ -1,6 +1,6 @@
 `Test Runner Framework` can be installed through dependency declaration in the build tool.
 
-The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. Please check the Releases page for notes on updated versions.
+The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
 
 |Build Tool|Dependency Declaration| Plugin Declaration |
 |----------|----------------------|--------------------|
