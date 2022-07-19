@@ -26,7 +26,7 @@ export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOL
  vault read -field password ${ARTIFACTORY_ACCOUNT_PATH})
 </pre>
 
-* Add following configuration to *build.sbt* and restart `IntelliJ`
+* Add following configuration to *build.sbt*
 
 <pre>
 val artifactory_username = sys.env.get("ARTIFACTORY_USERNAME").getOrElse("")
@@ -38,6 +38,8 @@ credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io", artif
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
 </pre>
+
+* Restart `IntelliJ`
 
 ### <a name="sbt-sample-code"></a>Sample Code
 
