@@ -37,7 +37,7 @@ libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersio
 
 ### <a name="sbt-sample-code"></a>Sample Code
 
-!['Example Code'](https://drive.google.com/file/d/1Bs9HPOc6X_XIx1-ND3HRB8yXRhsTCDxk/view?usp=sharing)
+!['Example Code'](https://drive.google.com/uc?export=view&id=1Bs9HPOc6X_XIx1-ND3HRB8yXRhsTCDxk)
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
 
