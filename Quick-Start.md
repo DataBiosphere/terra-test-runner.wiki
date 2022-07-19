@@ -11,8 +11,6 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 * Configuring *build.sbt*
 
 <pre>#!/bin/bash
-# Copied from Terra Resource Buffer service
-# Publish Test Runner client library:
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
 DSDE_TOOLBOX_DOCKER_IMAGE=broadinstitute/dsde-toolbox:consul-0.20.0
 ARTIFACTORY_ACCOUNT_PATH=secret/dsp/accts/artifactory/dsdejenkins
