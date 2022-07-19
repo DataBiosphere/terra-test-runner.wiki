@@ -8,7 +8,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 # Sbt
 
-*Run this script to set up envvars for Artifactory*
+* Run this script to set up envvars for Artifactory
 
 <pre>#!/bin/bash
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
