@@ -28,7 +28,7 @@ export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOL
  vault read -field password ${ARTIFACTORY_ACCOUNT_PATH})
 </pre>
 
-* Add following configuration to *build.sbt*. and restart `IntelliJ`
+* Add following configuration to *build.sbt* and restart `IntelliJ`
 
 <pre>
 val artifactory_username = sys.env.get("ARTIFACTORY_USERNAME").getOrElse("")
