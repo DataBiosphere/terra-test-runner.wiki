@@ -1,4 +1,12 @@
-`Test Runner Framework` can be installed through dependency declaration in the build tool.
+The `Test Runner Framework` can be installed through dependency declaration for the following build tools.
+
+* [Gradle](#gradle)
+* Maven
+* [Sbt](#sbt)
+
+# Gradle
+
+# Sbt
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
 
