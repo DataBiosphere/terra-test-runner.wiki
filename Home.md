@@ -1,6 +1,6 @@
 # Introduction
 
-In a nutshell, `Test Runner Framework` is a configurable test framework that supports both `Java` and `Scala`. The framework enables developers to quickly automate test cases with a few simple framework and build tool configurations. The quick start guide provides installation instructions and sample code pertaining to the following build tools.
+In a nutshell, `Test Runner Framework` is a configurable test framework that supports both `Java` and `Scala`. The framework enables developers to quickly automate test cases with a few simple framework and build tool configurations. The `Quick Start` section under the [Developers Guide](#developers-guide) provides installation instructions and sample code pertaining to the following build tools.
 
 * Gradle
 * Maven
