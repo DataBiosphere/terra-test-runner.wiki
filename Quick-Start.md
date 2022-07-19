@@ -8,7 +8,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 # Sbt
 
-* Configuring *build.sbt*
+*Run this script to set up envvars for Artifactory*
 
 <pre>#!/bin/bash
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
@@ -19,6 +19,8 @@ export ARTIFACTORY_USERNAME=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOL
  vault read -field username ${ARTIFACTORY_ACCOUNT_PATH})
 export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOLBOX_DOCKER_IMAGE} \
  vault read -field password ${ARTIFACTORY_ACCOUNT_PATH})</pre>
+
+* Configuring *build.sbt*
 
 <pre>resolvers += "Artifactory" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"
 credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io",
