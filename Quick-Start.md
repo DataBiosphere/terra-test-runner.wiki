@@ -42,9 +42,14 @@ libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersio
 
 * Restart `IntelliJ`
 
-### <a name="sbt-sample-code"></a>Sample Code
+### <a name="sbt-sample-code"></a>Sample Test Class
 
-!['Example Code'](https://drive.google.com/uc?export=view&id=1Bs9HPOc6X_XIx1-ND3HRB8yXRhsTCDxk)
+There are a few things to remember when writing test classes, they must
+ * reside in the `scripts.testscripts` package
+ * inherit from base class `bio.terra.testrunner.runner.TestScript`
+ * override and provide the necessary steps for the `userJourney` method
+
+!['Sample Test Class'](https://drive.google.com/uc?export=view&id=1Bs9HPOc6X_XIx1-ND3HRB8yXRhsTCDxk)
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
 
