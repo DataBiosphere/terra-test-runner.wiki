@@ -1,10 +1,11 @@
-The `Test Runner Framework` can be installed through dependency declaration for the following build tools.
+The `Test Runner Framework` can be installed through dependency declaration for the following build tools. `IntelliJ IDE` was used to demonstrate the process of creating test classes but will work for any compatible `IDE`.
 
 * [Gradle](#gradle)
   * Setup
 * Maven
 * [Sbt](#sbt)
   * [Dependencies](#sbt-dependencies)
+  * [Sample Code](#sbt-sample-code)
 
 # Gradle
 
@@ -33,6 +34,10 @@ credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io",
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
 </pre>
+
+### <a name="sbt-sample-code"></a>Sample Code
+
+![Sample code](file:///Users/ichang/Downloads/Screen Shot 2022-07-19 at 1.52.34 PM.png)
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
 
