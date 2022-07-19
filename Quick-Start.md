@@ -11,7 +11,8 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 * Configuring *build.sbt*
 
 <pre>resolvers += "Artifactory" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"
-credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io", sys.env.get("ARTIFACTORY_USERNAME").get, sys.env.get("ARTIFACTORY_PASSWORD").get)
+credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io",
+  sys.env.get("ARTIFACTORY_USERNAME").get, sys.env.get("ARTIFACTORY_PASSWORD").get)
 
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
