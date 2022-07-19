@@ -16,8 +16,6 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 * Include the following code in *.bash_profile* to set Artifactory envVars
 
 <pre>
-#!/bin/bash
-
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
 DSDE_TOOLBOX_DOCKER_IMAGE=broadinstitute/dsde-toolbox:consul-0.20.0
 ARTIFACTORY_ACCOUNT_PATH=secret/dsp/accts/artifactory/dsdejenkins
