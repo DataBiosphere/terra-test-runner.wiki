@@ -10,6 +10,8 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 * Configuring *build.sbt*
 
+<pre>resolvers += "Artifactory" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"</pre>
+
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
 
 |Build Tool|Dependency Declaration| Plugin Declaration |
