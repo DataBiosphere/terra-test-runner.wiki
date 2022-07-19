@@ -10,7 +10,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 # Sbt
 
-## Sbt Dependencies
+## <a name="sbt-dependencies"></a>Dependencies
 
 * Run this script to set up envvars for Artifactory
 
