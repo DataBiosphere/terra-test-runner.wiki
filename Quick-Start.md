@@ -4,10 +4,13 @@ The `Test Runner Framework` can be installed through dependency declaration for 
   * Setup
 * Maven
 * [Sbt](#sbt)
+  * [Dependencies](##sbt-dependencies)
 
 # Gradle
 
 # Sbt
+
+## Sbt Dependencies
 
 * Run this script to set up envvars for Artifactory
 
