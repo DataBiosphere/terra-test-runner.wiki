@@ -13,9 +13,10 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
-* Run this script to set up envvars for Artifactory
+* Include the following code in *.bash_profile* to set Artifactory envVars
 
-<pre>#!/bin/bash
+<pre>
+#!/bin/bash
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
 DSDE_TOOLBOX_DOCKER_IMAGE=broadinstitute/dsde-toolbox:consul-0.20.0
 ARTIFACTORY_ACCOUNT_PATH=secret/dsp/accts/artifactory/dsdejenkins
@@ -23,13 +24,17 @@ ARTIFACTORY_ACCOUNT_PATH=secret/dsp/accts/artifactory/dsdejenkins
 export ARTIFACTORY_USERNAME=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOLBOX_DOCKER_IMAGE} \
  vault read -field username ${ARTIFACTORY_ACCOUNT_PATH})
 export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOLBOX_DOCKER_IMAGE} \
- vault read -field password ${ARTIFACTORY_ACCOUNT_PATH})</pre>
+ vault read -field password ${ARTIFACTORY_ACCOUNT_PATH})
+</pre>
 
-* Configuring *build.sbt*
+* Configure *build.sbt*
 
-<pre>resolvers += "Artifactory" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"
-credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io",
-  sys.env.get("ARTIFACTORY_USERNAME").get, sys.env.get("ARTIFACTORY_PASSWORD").get)
+<pre>
+val artifactory_username = sys.env.get("ARTIFACTORY_USERNAME").getOrElse("")
+val artifactory_password = sys.env.get("ARTIFACTORY_PASSWORD").getOrElse("")
+
+resolvers += "Artifactory" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"
+credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io", artifactory_username, artifactory_password)
 
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
