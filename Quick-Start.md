@@ -33,7 +33,8 @@ val artifactory_username = sys.env.get("ARTIFACTORY_USERNAME").getOrElse("")
 val artifactory_password = sys.env.get("ARTIFACTORY_PASSWORD").getOrElse("")
 
 resolvers += "Artifactory" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"
-credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io", artifactory_username, artifactory_password)
+credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io", 
+  artifactory_username, artifactory_password)
 
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
