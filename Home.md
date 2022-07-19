@@ -1,44 +1,37 @@
 # Introduction
 
-In a nutshell, `Test Runner Framework` makes it easy for developers to write and automate test cases with simple configurations. It is a common test framework that works well with build automation tools for `Java`
+In a nutshell, `Test Runner Framework` is a configurable test framework that supports both `Java` and `Scala`. The framework enables developers to quickly automate test cases with a few simple framework and build tool configurations. The quick start guide provides installation instructions and sample code pertaining to the following build tools.
 
 * Gradle
 * Maven
-* sbt
+* Sbt
 
-Many tasks in `Test Runner Framework` are automated to save developers' time. 
+For developers, all it takes to use `Test Runner Framework` is to extend test classes by `TestScript` base class and override its `userJourney` method. There is no need to learn and maintain scripts written for different test tools (e.g. `Gatling` or `JMeter`). 
 
-* Collection of test results and their visualization in [Test Runner Dashboard](https://trdash.dsp-eng-tools.broadinstitute.org/).
-* Collecting build statistics (commits, dependencies, versions).
-* Collecting CI/CD pipelines info (workflows, job runs).
+The framework has built-in code for the following activities and infrastructure for hosting and publishing test results data.
 
-The framework supports by a list of test types that are referred to as
+* Collection of comprehensive test statistics.
+* Collection of build statistics (commits, dependencies, versions).
+* Collection of CI/CD pipelines information (workflows, job runs).
+
+These activities take place behind the scene with simple framework configuration. 
+
+The `Test Runner Framework` comes with a central visualization tool called [Test Runner Dashboard](https://trdash.dsp-eng-tools.broadinstitute.org/). The dashboard code and infrastructure are maintained in [terra-test-runner-dashboard](https://github.com/DataBiosphere/terra-test-runner-dashboard) repository. The dashboard displays test results for independent releases including trend and flakiness analytics.
+
+The framework supports many test types including 
 
 * Integration
 * Performance
 * Resiliency
 
-The independent release test types and their definitions are still evolving. The goal of `Test Runner Framework` is to meet the requirements of all test types.
+The independent release test types and their definitions are still actively being discussed in `Independent Releases & Testing Steering Group Sync`. 
 
 # Developers Guide
 
-* [[Installing Test Runner Framework|Installing Test Runner Framework]]
+* [[Quick Start|Quick Start]]
 
 * [[Test Configuration|Test Configuration]]
 
-**Component Version Identification**
-
-To standardize a method to render component versions for test results reporting, a `ConfigMap` generated from `terra-helmfile` will be used by TestRunner Library to obtain _MCTerra_ component versions for test results reporting. The generated `ConfigMap` contains both `chartVersion` and `appVersion` fields that defines the unique state of a service.
-
-Under the `tools` folder of `terra-test-runner` repository, the `render-component-version.sh` script can be executed before a test run to render the latest component versions for the targeted namespace. The test runner can parse the generated `ConfigMap` with tools such as `yq` to get the versions.
-
-QA plans to port `render-component-version.sh` to a GO template that can be used by `devOps` to Terraform the `ConfigMap`.
-
-This will involve following investigation:
-Look into using Helm charts and GO templates for the `ConfigMap` templating
-For example: https://github.com/broadinstitute/terra-helm/blob/master/charts/thurloe/templates/roleBinding.yaml
-
-Building on these, perhaps the `terra-test-runner` Kubernetes configs should be a helm chart, living in https://github.com/broadinstitute/terra-helm
 
 
 
