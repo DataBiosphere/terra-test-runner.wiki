@@ -60,9 +60,9 @@ The new `build.sbt` should look like this
 
 :warning: The `samVersion` and `testRunnerVersion` variables should be replaced by the desired values if appropriate.
 
-You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button. Wait for syncing to finish successfully as shown below with a green check.
+You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button. Wait for syncing to finish successfully as shown below with a green check. The subproject folder `test-runner` should now appear in the Project Explorer.
 
-!['New build.sbt'](https://drive.google.com/uc?export=view&id=1aXvgr-9s0-1r_wpNJTJb-meOB7TihgHV)
+!['New build.sbt'](https://drive.google.com/uc?export=view&id=1IGz9egzy2W3SlEa0TKtFsbzu0-PDvQsi)
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
