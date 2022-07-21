@@ -38,7 +38,6 @@ Open the `build.sbt` file, copy and paste the code below, save the changes.
 
 <pre>
 val samVersion  = "0.1-bf9c033-SNAP"
-val jacksonVersion = "2.13.3"
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 
 lazy val testRunner = project
@@ -57,7 +56,10 @@ lazy val testRunner = project
 
 The new `build.sbt` will now look like
 
-!['New build.sbt'](https://drive.google.com/uc?export=view&id=1am3VjfKmLFEX4D2LsZJzxekjTFMZ_S5a)
+!['New build.sbt'](https://drive.google.com/uc?export=view&id=1jnrBVmn0ugSxUFao6U65e66aAvF-422b)
+
+!! Replace `samVersion`, `testRunnerVersion` with appropriate values.
+
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
