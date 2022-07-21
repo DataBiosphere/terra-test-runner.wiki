@@ -15,16 +15,24 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 ### <a name="sbt-overview"></a>Overview
 
-In this section, we will show you how to integrate `Test Runner Framework` with the `Sam` service repository to run performance tests against `BEE`. The `Sam` service repo is structured as a `Scala` project.
+In this section, we will show you how to integrate `Test Runner Framework` with the [`Sam` service repository](https://github.com/broadinstitute/sam) to run performance tests against `BEE`. The `Sam` service repo is structured as a `Scala` project.
 
-Here's what we need to know about `Sam` to get started with the integration.
+The build workflow [https://github.com/broadinstitute/sam/blob/develop/.github/workflows/build.yml](https://github.com/broadinstitute/sam/blob/develop/.github/workflows/build.yml) is triggered by a pull request and a new version of `Sam` client is published to `Artifactory` through the `generateAndPublishClient` job. For example, `0.1-bf9c033-SNAP` below is just a version tag published on `07-20-2022`.
 
-  * The repo url is [https://github.com/broadinstitute/sam](https://github.com/broadinstitute/sam)
-  * The `Sam` client is located at [https://broadinstitute.jfrog.io/artifactory/libs-release-local/org/broadinstitute/dsde/workbench/sam-client_2.13/0.1-bf9c033-SNAP/](https://broadinstitute.jfrog.io/artifactory/libs-release-local/org/broadinstitute/dsde/workbench/sam-client_2.13/0.1-bf9c033-SNAP/)
+  * [https://broadinstitute.jfrog.io/artifactory/libs-release-local/org/broadinstitute/dsde/workbench/sam-client_2.13/0.1-bf9c033-SNAP/](https://broadinstitute.jfrog.io/artifactory/libs-release-local/org/broadinstitute/dsde/workbench/sam-client_2.13/0.1-bf9c033-SNAP/)
 
-The `0.1-bf9c033-SNAP` is just a version tag published on `07-20-2022`. The version changes frequently. For the latest version tag, please look at the log of the `generateAndPublishClient` job from the latest GitHub Actions in [https://github.com/broadinstitute/sam/actions](https://github.com/broadinstitute/sam/actions).
+New versions are published frequently. The latest version tag can be found in the `generateAndPublishClient` job log from the most recent GitHub Actions run in [https://github.com/broadinstitute/sam/actions](https://github.com/broadinstitute/sam/actions).
 
 ### <a name="sbt-subproject"></a>Create a `test-runner` subproject.
+
+Perform the next two steps.
+
+1. Open `IntelliJ` and clone [https://github.com/broadinstitute/sam](https://github.com/broadinstitute/sam).
+1. Create a new branch.
+
+
+
+
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
