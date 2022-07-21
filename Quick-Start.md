@@ -30,7 +30,9 @@ Perform the next two steps.
 1. Open `IntelliJ` and clone [https://github.com/broadinstitute/sam](https://github.com/broadinstitute/sam).
 1. Create a new branch.
 
+Now open the `project/Settings` file as shown below.
 
+!['Project Settings'](https://drive.google.com/uc?export=view&id=1EXA6J_sr63Pulju6Hq-NRBEQ_QWsgngu)
 
 
 
