@@ -46,9 +46,7 @@ lazy val testRunner = project
     name := "test-runner",
     resolvers ++= commonResolvers,
     libraryDependencies ++= Seq(
-      "org.broadinstitute.dsde.workbench" % "sam-client_2.13" % samVersion
-    ),
-    libraryDependencies ++= Seq(
+      "org.broadinstitute.dsde.workbench" % "sam-client_2.13" % samVersion,
       "bio.terra" % "terra-test-runner" % testRunnerVersion
     )
   )
