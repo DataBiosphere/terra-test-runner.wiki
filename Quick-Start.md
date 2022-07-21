@@ -1,4 +1,4 @@
-The `Test Runner Framework` can be installed through dependency declaration for the following build tools. `IntelliJ IDE` was used to demonstrate the process of creating test classes but will work for any compatible `IDE`.
+The `Test Runner Framework` can be installed through dependency declaration for the following build tools. Throughout this Wiki,  `IntelliJ` IDE has been used to demonstrate the steps of creating and launching test classes. These steps will work for any compatible IDE.
 
 * [Gradle](#gradle)
   * Setup
