@@ -56,11 +56,11 @@ lazy val testRunner = project
 
 The new `build.sbt` should look like this
 
-!['New build.sbt'](https://drive.google.com/uc?export=view&id=1jnrBVmn0ugSxUFao6U65e66aAvF-422b)
+!['New build.sbt'](https://drive.google.com/uc?export=view&id=1_k5A8vaOQLTmTlif5IyF59cqwuuMcJxF)
 
 :warning: The `samVersion` and `testRunnerVersion` variables should be replaced by the desired values if appropriate.
 
-You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button. Wait for syncing to finish successfully as shown below with the green check.
+You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button. Wait for syncing to finish successfully as shown below with a green check.
 
 !['New build.sbt'](https://drive.google.com/uc?export=view&id=1jgY1bukLGlZizmRUjhltdu7mUmYojEJ7)
 
