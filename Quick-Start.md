@@ -62,7 +62,7 @@ The new `build.sbt` should look like this
 
 You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button. Wait for syncing to finish successfully as shown below with a green check.
 
-!['New build.sbt'](https://drive.google.com/uc?export=view&id=1jgY1bukLGlZizmRUjhltdu7mUmYojEJ7)
+!['New build.sbt'](https://drive.google.com/uc?export=view&id=1aXvgr-9s0-1r_wpNJTJb-meOB7TihgHV)
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
