@@ -60,7 +60,7 @@ The new `build.sbt` should look like this
 
 :warning: The `samVersion` and `testRunnerVersion` variables should be replaced by the desired values if appropriate.
 
-You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button as shown below.
+You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button as shown below. Wait for syncing to complete successfully.
 
 !['New build.sbt'](https://drive.google.com/uc?export=view&id=1jgY1bukLGlZizmRUjhltdu7mUmYojEJ7)
 
