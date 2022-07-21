@@ -58,7 +58,7 @@ The new `build.sbt` will now look like
 
 !['New build.sbt'](https://drive.google.com/uc?export=view&id=1jnrBVmn0ugSxUFao6U65e66aAvF-422b)
 
-!! Replace `samVersion`, `testRunnerVersion` with appropriate values.
+:warning: Replace `samVersion`, `testRunnerVersion` with appropriate values.
 
 
 ### <a name="sbt-dependencies"></a>Dependencies
