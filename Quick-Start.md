@@ -54,12 +54,15 @@ lazy val testRunner = project
   )
 </pre>
 
-The new `build.sbt` will now look like
+The new `build.sbt` should look like this
 
 !['New build.sbt'](https://drive.google.com/uc?export=view&id=1jnrBVmn0ugSxUFao6U65e66aAvF-422b)
 
-:warning: Replace `samVersion`, `testRunnerVersion` with appropriate values.
+:warning: The `samVersion` and `testRunnerVersion` variables should be replaced by the desired values if appropriate.
 
+You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button as shown below.
+
+!['New build.sbt'](https://drive.google.com/uc?export=view&id=1jgY1bukLGlZizmRUjhltdu7mUmYojEJ7)
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
