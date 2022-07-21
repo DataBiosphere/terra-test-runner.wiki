@@ -30,11 +30,30 @@ Perform the next two steps.
 1. Open `IntelliJ` and clone [https://github.com/broadinstitute/sam](https://github.com/broadinstitute/sam).
 1. Create a new branch.
 
-Now open the `project/Settings` file as shown below.
+Now open the `project/Settings` file as shown below. Take note of the `artifactory` and `commonResolvers` variables. We will need them later.
 
 !['Project Settings'](https://drive.google.com/uc?export=view&id=1EXA6J_sr63Pulju6Hq-NRBEQ_QWsgngu)
 
+Now open the `build.sbt` file, copy and paste the code below as shown in the following screenshot
 
+<pre>
+val samVersion  = "0.1-bf9c033-SNAP"
+val jacksonVersion = "2.13.3"
+val testRunnerVersion = "0.1.6-SNAPSHOT"
+
+lazy val testRunner = project
+  .in(file("test-runner"))
+  .settings(
+    name := "test-runner",
+    resolvers ++= commonResolvers,
+    libraryDependencies ++= Seq(
+      "org.broadinstitute.dsde.workbench" % "sam-client_2.13" % samVersion
+    ),
+    libraryDependencies ++= Seq(
+      "bio.terra" % "terra-test-runner" % testRunnerVersion
+    )
+  )
+</pre>
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
