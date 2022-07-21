@@ -5,6 +5,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 * Maven
 * [Sbt](#sbt)
   * [Overview](#sbt-overview)
+  * [Create a `test-runner` subproject](#sbt-subproject)
   * [Dependencies](#sbt-dependencies)
   * [Sample Code](#sbt-sample-code)
 
@@ -14,7 +15,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 ### <a name="sbt-overview"></a>Overview
 
-In this section, we will show you how to integrate `Test Runner Framework` with the `Sam` service repository to run performance tests against `BEE`.
+In this section, we will show you how to integrate `Test Runner Framework` with the `Sam` service repository to run performance tests against `BEE`. The `Sam` service repo is structured as a `Scala` project.
 
 Here's what we need to know about `Sam` to get started with the integration.
 
@@ -22,6 +23,8 @@ Here's what we need to know about `Sam` to get started with the integration.
   * The `Sam` client is located at [https://broadinstitute.jfrog.io/artifactory/libs-release-local/org/broadinstitute/dsde/workbench/sam-client_2.13/0.1-bf9c033-SNAP/](https://broadinstitute.jfrog.io/artifactory/libs-release-local/org/broadinstitute/dsde/workbench/sam-client_2.13/0.1-bf9c033-SNAP/)
 
 The `0.1-bf9c033-SNAP` is just a version tag published on `07-20-2022`. The version changes frequently. For the latest version tag, please look at the log of the `generateAndPublishClient` job from the latest GitHub Actions in [https://github.com/broadinstitute/sam/actions](https://github.com/broadinstitute/sam/actions).
+
+### <a name="sbt-subproject"></a>Create a `test-runner` subproject.
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
