@@ -67,7 +67,7 @@ Click the reload button (marked by the red box). Wait for syncing to finish succ
 
 :warning: If you are getting errors during the reload, then most likely you are missing some local environment variables. If you are using `bash` shell, make sure the following code is in your `~/.bash_profile`. Don't forget to run `source ~/.bash_profile` after you made the changes. The `ARTIFACTORY_USERNAME` and `ARTIFACTORY_PASSWORD` are required to download binaries from Artifactory.
 
-<pre>
+```bash
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
 DSDE_TOOLBOX_DOCKER_IMAGE=broadinstitute/dsde-toolbox:consul-0.20.0
 ARTIFACTORY_ACCOUNT_PATH=secret/dsp/accts/artifactory/dsdejenkins
@@ -76,13 +76,13 @@ export ARTIFACTORY_USERNAME=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOL
  vault read -field username ${ARTIFACTORY_ACCOUNT_PATH})
 export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOLBOX_DOCKER_IMAGE} \
  vault read -field password ${ARTIFACTORY_ACCOUNT_PATH})
-</pre>
+```
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
 If you are starting out with a brand new `Scala` project, then you need the following code in `build.sbt` to be able to use `Test Runner Framework`. It is up to you to place some of these code in common project settings (see [https://github.com/broadinstitute/sam/blob/develop/project/Settings.scala](https://github.com/broadinstitute/sam/blob/develop/project/Settings.scala)). Once you save changes to `build.sbt`, reload the project as described in [here](#sbt-reload).
 
-<pre>
+```scala
 val artifactory_username = sys.env.get("ARTIFACTORY_USERNAME").getOrElse("")
 val artifactory_password = sys.env.get("ARTIFACTORY_PASSWORD").getOrElse("")
 
@@ -92,7 +92,7 @@ credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io",
 
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
-</pre>
+```
 
 ### <a name="sbt-sample-code-1"></a>Building a Test Class for `Sam` API `getSystemStatus` (`/status` endpoint)
 
@@ -108,7 +108,7 @@ Please note that a proper test class must
 
 Here's the code snippet for `GetSamSystemStatus.scala`.
 
-```javascript {.line-numbers}
+```scala
 package scripts.testscripts
 
 import bio.terra.testrunner.runner.TestScript
