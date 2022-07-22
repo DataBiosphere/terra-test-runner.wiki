@@ -178,6 +178,25 @@ In order for `Test Runner Framework` to run an instance of `GetSamSystemStatus` 
  * Test script specification
  * Test config
 
+#### Server Specification
+
+Server specifications are json files in `servers` folder
+
+```json
+{
+  "name": "sam-perf",
+  "description": "Sam Performance Testing Environment",
+
+  "samUri": "https://sam.fiab-ichang-comic-lizard.bee.envs-terra.bio",
+
+  "deploymentScript": {},
+  "testRunnerServiceAccountFile": "testrunner-perf.json",
+
+  "skipDeployment": true,
+  "skipKubernetes": true
+}
+```
+
 ### Summary
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
