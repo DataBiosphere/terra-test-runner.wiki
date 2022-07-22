@@ -58,13 +58,13 @@ The new `build.sbt` should look like this
 
 :warning: The `samVersion` and `testRunnerVersion` variables should be replaced by the desired values if appropriate.
 
-You should reload the project at this point. Simply open the Build window by selecting `View > Tool Windows > Build` and click the reload button. Wait for syncing to finish successfully as shown below with a green check. The subproject folder `test-runner` should now appear in the Project Explorer.
+Reload the project. Select `View > Tool Windows > Build` to launch the `IntelliJ` Build tool window. 
 
 !['New build.sbt'](https://drive.google.com/uc?export=view&id=1IGz9egzy2W3SlEa0TKtFsbzu0-PDvQsi)
 
-### <a name="sbt-dependencies"></a>Dependencies
+Click the reload button (marked by the red box). Wait for syncing to finish successfully (green check next to the text `sam: finished`). The `test-runner` subproject folder should now appear in the Project Explorer. The `test-runner` subproject is largely empty at this point and does not yet have a code structure. We will start adding some code later.
 
-* Include the following code in *.bash_profile* to set Artifactory envVars
+:warning: If you are getting errors during the reload, then most likely you are missing the following variables in your local. If you are using `bash` shell, make sure the following code is in your `~/.bash_profile`. Don't forget to run `source ~/.bash_profile` after you made the changes. 
 
 <pre>
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
@@ -76,6 +76,9 @@ export ARTIFACTORY_USERNAME=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOL
 export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOLBOX_DOCKER_IMAGE} \
  vault read -field password ${ARTIFACTORY_ACCOUNT_PATH})
 </pre>
+
+### <a name="sbt-dependencies"></a>Dependencies
+
 
 * Add following configuration to *build.sbt*
 
