@@ -108,7 +108,7 @@ Please note that a proper test class must
 
 Here's the code snippet for `GetSamSystemStatus.scala`.
 
-<pre>
+```scala
 package scripts.testscripts
 
 import bio.terra.testrunner.runner.TestScript
@@ -166,7 +166,7 @@ class GetSamSystemStatus extends TestScript {
     logger.info("cleanup")
   }
 }
-</pre>
+```
 
 The sample code `GetStatus` simulates a flaky service where each user thread succeeds to connect only on the 3rd attempt.
 
