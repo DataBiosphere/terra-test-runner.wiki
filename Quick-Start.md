@@ -94,9 +94,13 @@ val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
 </pre>
 
-### <a name="sbt-sample-code"></a>Sample Test Class
+### <a name="sbt-sample-code"></a>Building a Test Class for `Sam` API `getSystemStatus` (`/status` endpoint)
 
-In addition to the folder structure shown below in `IntelliJ` (left-hand or Project Explorer panel), a proper test class must
+In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram.
+
+!['GetSamSystemStatus'](https://drive.google.com/uc?export=view&id=1-okHrJoxU5RkjZWF1upHZV7ncFpniPfM)
+
+Please note that a proper test class must
 
  * reside in the `scripts.testscripts` package
  * inherit from base class `bio.terra.testrunner.runner.TestScript`
