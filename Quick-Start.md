@@ -58,11 +58,11 @@ The new `build.sbt` should look like this
 
 :warning: The `samVersion` and `testRunnerVersion` variables should be replaced by the desired values if appropriate.
 
+<a name="sbt-reload"></a>
 Reload the project. Select `View > Tool Windows > Build` to launch the `IntelliJ` Build tool window. 
 
 !['New build.sbt'](https://drive.google.com/uc?export=view&id=1IGz9egzy2W3SlEa0TKtFsbzu0-PDvQsi)
 
-<a name="sbt-reload"></a>
 Click the reload button (marked by the red box). Wait for syncing to finish successfully (green check next to the text `sam: finished`). The `test-runner` subproject folder should now appear in the Project Explorer. The `test-runner` subproject is largely empty at this point and does not yet have a code structure. We will start adding some code later.
 
 :warning: If you are getting errors during the reload, then most likely you are missing some local environment variables. If you are using `bash` shell, make sure the following code is in your `~/.bash_profile`. Don't forget to run `source ~/.bash_profile` after you made the changes. The `ARTIFACTORY_USERNAME` and `ARTIFACTORY_PASSWORD` are required to download binaries from Artifactory.
