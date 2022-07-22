@@ -108,7 +108,7 @@ Please note that a proper test class must
 
 Here's the code snippet for `GetSamSystemStatus.scala`.
 
-```scala {.line-numbers}
+```javascript {.line-numbers}
 package scripts.testscripts
 
 import bio.terra.testrunner.runner.TestScript
