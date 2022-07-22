@@ -36,7 +36,7 @@ Now open the `project/Settings` file as shown below. Take note of the `artifacto
 
 Open the `build.sbt` file, copy and paste the code below, save the changes.
 
-<pre>
+```scala
 val samVersion  = "0.1-bf9c033-SNAP"
 val testRunnerVersion = "0.1.6-SNAPSHOT"
 
@@ -50,7 +50,7 @@ lazy val testRunner = project
       "bio.terra" % "terra-test-runner" % testRunnerVersion
     )
   )
-</pre>
+```
 
 The new `build.sbt` should look like this
 
