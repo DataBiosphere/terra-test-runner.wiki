@@ -64,7 +64,7 @@ Reload the project. Select `View > Tool Windows > Build` to launch the `IntelliJ
 
 Click the reload button (marked by the red box). Wait for syncing to finish successfully (green check next to the text `sam: finished`). The `test-runner` subproject folder should now appear in the Project Explorer. The `test-runner` subproject is largely empty at this point and does not yet have a code structure. We will start adding some code later.
 
-:warning: If you are getting errors during the reload, then most likely you are missing the following variables in your local. If you are using `bash` shell, make sure the following code is in your `~/.bash_profile`. Don't forget to run `source ~/.bash_profile` after you made the changes. 
+:warning: If you are getting errors during the reload, then most likely you are missing some local environment variables. If you are using `bash` shell, make sure the following code is in your `~/.bash_profile`. Don't forget to run `source ~/.bash_profile` after you made the changes. The `ARTIFACTORY_USERNAME` and `ARTIFACTORY_PASSWORD` are required to download binaries from Artifactory.
 
 <pre>
 VAULT_TOKEN=${1:-$(cat $HOME/.vault-token)}
@@ -78,9 +78,6 @@ export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOL
 </pre>
 
 ### <a name="sbt-dependencies"></a>Dependencies
-
-
-* Add following configuration to *build.sbt*
 
 <pre>
 val artifactory_username = sys.env.get("ARTIFACTORY_USERNAME").getOrElse("")
