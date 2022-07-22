@@ -8,6 +8,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
   * [Create a `test-runner` subproject](#sbt-subproject)
   * [Dependencies](#sbt-dependencies)
   * [Building a Test Class for `Sam` API `getSystemStatus`](#sbt-sample-code-1)
+  * [Test Configuration](#sbt-test-config)
 
 # Gradle
 
@@ -30,7 +31,7 @@ Perform the next two steps.
 1. Open `IntelliJ` and clone [https://github.com/broadinstitute/sam](https://github.com/broadinstitute/sam).
 1. Create a new branch.
 
-Now open the `project/Settings` file as shown below. Take note of the `artifactory` and `commonResolvers` variables. We will need them later.
+Now open the `project/Settings.scala` file as shown below. Take note of the `artifactory` and `commonResolvers` variables. We will need them later.
 
 !['Project Settings'](https://drive.google.com/uc?export=view&id=1EXA6J_sr63Pulju6Hq-NRBEQ_QWsgngu)
 
@@ -96,7 +97,7 @@ libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersio
 
 ### <a name="sbt-sample-code-1"></a>Building a Test Class for `Sam` API `getSystemStatus` (`/status` endpoint)
 
-In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram. For now, just focus on manually creating the `src/main/scala` folder structure as shown. Don't worry about the resources folders yet.
+In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram. For now, just focus on manually creating the `src/main/scala` folder structure as shown. Don't worry about the `resources` folder yet.
 
 !['GetSamSystemStatus'](https://drive.google.com/uc?export=view&id=1-okHrJoxU5RkjZWF1upHZV7ncFpniPfM)
 
@@ -167,6 +168,15 @@ class GetSamSystemStatus extends TestScript {
   }
 }
 ```
+
+### <a name="sbt-test-config"></a>Test Configuration
+
+In order for `Test Runner Framework` to run an instance of `GetSamSystemStatus` against an environment, we need to specify the location of environment resources for the framework to consume. There are several of these resource types. Each resource type has its own specification. Here's a list of `Test Runner` resource specifications.
+
+ * Server specification
+ * Service account specification
+ * Test script specification
+ * Test config
 
 ### Summary
 
