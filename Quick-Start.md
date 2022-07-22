@@ -182,7 +182,7 @@ In order for `Test Runner Framework` to run an instance of `GetSamSystemStatus` 
 
 Server specification files must reside in the `src/main/resources/servers` directory. These json files are used to define the base URLs of independent application services that collectively represent `MCTerra`. The `samUri` property in `sam-bee.json` is the base URL of `Sam` service running in a BEE environment.
 
-<pre>src/main/resources/servers/sam-bee.json</pre>
+`src/main/resources/servers/sam-bee.json`
 ```json
 {
   "name": "sam-bee",
