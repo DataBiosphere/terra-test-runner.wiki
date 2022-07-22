@@ -79,13 +79,13 @@ export ARTIFACTORY_PASSWORD=$(docker run -e VAULT_TOKEN=$VAULT_TOKEN ${DSDE_TOOL
 
 ### <a name="sbt-dependencies"></a>Dependencies
 
-If you are starting out with a brand new `Scala` project, then you need the following code in `build.sbt` to use `Test Runner Framework`. It is up to you to place some of these code in common project settings (see [https://github.com/broadinstitute/sam/blob/develop/project/Settings.scala](https://github.com/broadinstitute/sam/blob/develop/project/Settings.scala)).
+If you are starting out with a brand new `Scala` project, then you need the following code in `build.sbt` to be able to use `Test Runner Framework`. It is up to you to place some of these code in common project settings (see [https://github.com/broadinstitute/sam/blob/develop/project/Settings.scala](https://github.com/broadinstitute/sam/blob/develop/project/Settings.scala)).
 
 <pre>
 val artifactory_username = sys.env.get("ARTIFACTORY_USERNAME").getOrElse("")
 val artifactory_password = sys.env.get("ARTIFACTORY_PASSWORD").getOrElse("")
 
-resolvers += "Artifactory" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"
+resolvers += "artifactory-snapshots-local" at "https://broadinstitute.jfrog.io/broadinstitute/libs-snapshot-local/"
 credentials += Credentials("Artifactory Realm", "broadinstitute.jfrog.io", 
   artifactory_username, artifactory_password)
 
