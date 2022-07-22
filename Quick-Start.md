@@ -106,7 +106,7 @@ Please note that a proper test class must
  * inherit from base class `bio.terra.testrunner.runner.TestScript`
  * override and provide the necessary steps for the `userJourney` method
 
-Here's the code snippet for `GetSamSystemStatus.scala`.
+Here's the code snippet for `GetSamSystemStatus.scala`. The `userJourney` was intentionally designed to simulate failures on first 2 tries in order to illustrate the `Test Runner` retry logic.
 
 ```scala
 package scripts.testscripts
@@ -168,9 +168,7 @@ class GetSamSystemStatus extends TestScript {
 }
 ```
 
-The sample code `GetStatus` simulates a flaky service where each user thread succeeds to connect only on the 3rd attempt.
-
-!['Sample Test Class'](https://drive.google.com/uc?export=view&id=1NcNztGxkvLhBj3jYQHBU4TX4Zhs5zlzi)
+### Summary
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
 
