@@ -7,7 +7,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
   * [Overview](#sbt-overview)
   * [Create a `test-runner` subproject](#sbt-subproject)
   * [Dependencies](#sbt-dependencies)
-  * [Sample Code](#sbt-sample-code)
+  * [Building a Test Class for `Sam` API `getSystemStatus`](#sbt-sample-code-1)
 
 # Gradle
 
@@ -94,7 +94,7 @@ val testRunnerVersion = "0.1.6-SNAPSHOT"
 libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersion)
 </pre>
 
-### <a name="sbt-sample-code"></a>Building a Test Class for `Sam` API `getSystemStatus` (`/status` endpoint)
+### <a name="sbt-sample-code-1"></a>Building a Test Class for `Sam` API `getSystemStatus` (`/status` endpoint)
 
 In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram.
 
@@ -105,6 +105,68 @@ Please note that a proper test class must
  * reside in the `scripts.testscripts` package
  * inherit from base class `bio.terra.testrunner.runner.TestScript`
  * override and provide the necessary steps for the `userJourney` method
+
+Here's the code snippet for `GetSamSystemStatus.scala`.
+
+<pre>
+package scripts.testscripts
+
+import bio.terra.testrunner.runner.TestScript
+import bio.terra.testrunner.runner.config.TestUserSpecification
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import org.broadinstitute.dsde.workbench.client.sam.ApiClient
+import org.broadinstitute.dsde.workbench.client.sam.api.StatusApi
+import org.slf4j.LoggerFactory
+
+import java.lang.reflect.Type
+import java.util.HashMap
+import java.util.List
+
+class GetSamSystemStatus extends TestScript {
+  val logger = LoggerFactory.getLogger(classOf[GetSamSystemStatus])
+
+  var counter = ThreadLocal.withInitial[Int](() => 0)
+
+  @throws(classOf[Exception])
+  override def setup(testUsers: List[TestUserSpecification]): Unit = {
+    logger.info("setup")
+  }
+
+  @throws(classOf[Exception])
+  override def userJourney(testUser: TestUserSpecification): Unit = {
+    val client = new ApiClient()
+    client.setBasePath(this.server.samUri)
+    val api = new StatusApi(client)
+    counter.set(counter.get + 1)
+    if (counter.get <= 2) {
+      logger.info("Attempt={}", counter.get)
+      throw new Exception("Service hanged")
+    }
+    val status = api.getSystemStatus()
+    logger.info("systems: {}", status.getSystems())
+    val gson = new Gson()
+    val t : Type = new TypeToken[HashMap[String, HashMap[String, Boolean]]]() {}.getType()
+    val systems : HashMap[String, HashMap[String, Boolean]] = gson.fromJson(api.getSystemStatus().getSystems().toString(), t)
+
+    logger.info("Attempt={} {}", counter.get, if (status.getOk()) "passed" else "failed")
+    systems.forEach {
+      case(k, v) => {
+        v.get("ok") match {
+          case true => logger.info("System '{}' passed", k)
+          case false => logger.info("System '{}' failed", k)
+        }
+      }
+    }
+    counter.set(0)
+  }
+
+  @throws(classOf[Exception])
+  override def cleanup(testUsers: List[TestUserSpecification]): Unit = {
+    logger.info("cleanup")
+  }
+}
+</pre>
 
 The sample code `GetStatus` simulates a flaky service where each user thread succeeds to connect only on the 3rd attempt.
 
