@@ -96,7 +96,7 @@ libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersio
 
 ### <a name="sbt-sample-code-1"></a>Building a Test Class for `Sam` API `getSystemStatus` (`/status` endpoint)
 
-In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram.
+In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram. For now, just focus on manually creating the `src/main/scala` folder structure as shown. Don't worry about the resources folders yet.
 
 !['GetSamSystemStatus'](https://drive.google.com/uc?export=view&id=1-okHrJoxU5RkjZWF1upHZV7ncFpniPfM)
 
