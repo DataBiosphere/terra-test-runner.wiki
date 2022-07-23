@@ -182,7 +182,9 @@ The `Test Runner Framework` consumes a number of resource configuration files ea
 
 Server specification files must reside in the `src/main/resources/servers` directory. The base URL of each application has a corresponding `json` property <code><i>service</i>Uri</code>. The supported <code><i>service</i></code> codes are <code><i>buffer, catalog, datarepo, drsHub, externalCredentialsManager, rawls, sam, workspaceManager</i></code>. 
 
-For example, to configure the base URL of the `Sam` application in one of the `BEE` environments, we will include the <code><i>sam</i>Uri</code> property as shown in the `sam-ichang-comic-lizard-bee.json` file below. The `name` and `description` properties are required to help identify the environment. For now, set both `skipDeployment` and `skipKubernetes` properties to `true` since the `Sam` application has already been deployed to `BEE` and we are not modifying the deployment.
+For example, to configure the base URL of the `Sam` application in one of the `BEE` environments, we will include the <code><i>sam</i>Uri</code> property as shown in the `sam-ichang-comic-lizard-bee.json` file below. The `name` and `description` properties are required and are used to provide some easily identifiable information. 
+
+For now, set both `skipDeployment` and `skipKubernetes` properties to `true` since the `Sam` application has already been deployed to `BEE` and we are not modifying the deployment.
 
 `src/main/resources/servers/sam-ichang-comic-lizard-bee.json`
 ```json
