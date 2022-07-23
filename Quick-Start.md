@@ -8,7 +8,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
   * [Create a `test-runner` subproject](#sbt-subproject)
   * [Dependencies](#sbt-dependencies)
   * [Building a Test Class for `Sam` API `getSystemStatus`](#sbt-sample-code-1)
-  * [Test Configuration](#sbt-test-config)
+  * [Test Runner Resource Configurations](#sbt-test-runner-configs)
 
 # Gradle
 
@@ -169,31 +169,29 @@ class GetSamSystemStatus extends TestScript {
 }
 ```
 
-### <a name="sbt-test-config"></a>Test Configuration
+### <a name="sbt-test-runner-configs"></a>Test Runner Resource Configurations
 
-In order for `Test Runner Framework` to run an instance of `GetSamSystemStatus` against an environment, we need to specify the location of environment resources for the framework to consume. There are several of these resource types. Each resource type has its own specification. Here's a list of `Test Runner` resource specifications.
+The `Test Runner Framework` consumes a number of resource configuration files, each with its own `json` specification. 
 
- * Server specification
- * Service account specification
- * Test script specification
- * Test config
+ * Server Specification
+ * Service Account Specification
+ * Test Script Specification
+ * Test Configuration
 
 #### Server Specification
 
-Server specification files must reside in the `src/main/resources/servers` directory. These json files are used to define the base URLs of independent application services that collectively represent `MCTerra`. Each application service has a unique property name, e.g. the `samUri` property is the base URL of the `Sam` service.
+Server specification files must reside in the `src/main/resources/servers` directory. Each application has a corresponding `json` property '*<service>*Uri' representing the base URL of a service. For example, the `*sam*Uri` property in `sam-ichang-comic-lizard-bee.json` is the base URL of the `Sam` application in one of the BEE environments.
 
-The following example (`sam-bee.json`) defines a `Sam` service running in BEE.
-
-`src/main/resources/servers/sam-bee.json`
+`src/main/resources/servers/sam-ichang-comic-lizard-bee.json`
 ```json
 {
-  "name": "sam-bee",
+  "name": "sam-ichang-comic-lizard-bee",
   "description": "Sam BEE Testing Environment",
 
   "samUri": "https://sam.fiab-ichang-comic-lizard.bee.envs-terra.bio",
 
   "deploymentScript": {},
-  "testRunnerServiceAccountFile": "testrunner-perf.json",
+  "testRunnerServiceAccountFile": "testrunner-qa.json",
 
   "skipDeployment": true,
   "skipKubernetes": true
