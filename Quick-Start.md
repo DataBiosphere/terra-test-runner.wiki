@@ -180,7 +180,7 @@ The `Test Runner Framework` consumes a number of resource configuration files ea
 
 #### Server Specification
 
-Server specification files must reside in the `src/main/resources/servers` directory. The base URL of each application has a corresponding `json` property <code><i>service</i>Uri</code>. Tthe supported <code><i>service</i></code> codes are <code><i>buffer, catalog, datarepo, drsHub, externalCredentialsManager, rawls, sam, workspaceManager</i></code>. 
+Server specification files must reside in the `src/main/resources/servers` directory. The base URL of each application has a corresponding `json` property <code><i>service</i>Uri</code>. The supported <code><i>service</i></code> codes are <code><i>buffer, catalog, datarepo, drsHub, externalCredentialsManager, rawls, sam, workspaceManager</i></code>. 
 
 For example, the <code><i>sam</i>Uri</code> property in `sam-ichang-comic-lizard-bee.json` represents the base URL of the `Sam` application in one of the BEE environments.
 
