@@ -8,7 +8,10 @@ The `Test Runner Framework` can be installed through dependency declaration for 
   * [Create a `test-runner` subproject](#sbt-subproject)
   * [Dependencies](#sbt-dependencies)
   * [Building a Test Class for `Sam` API `getSystemStatus`](#sbt-sample-code-1)
-  * [Test Runner Resource Configurations](#sbt-test-runner-configs)
+  * [Test Runner Resource Configurations](#test-runner-configs)
+    * [Server Specification](#test-runner-server-spec)
+    * [Service Account Specification](#test-runner-service-account-spec)
+    
 
 # Gradle
 
@@ -169,7 +172,7 @@ class GetSamSystemStatus extends TestScript {
 }
 ```
 
-### <a name="sbt-test-runner-configs"></a>Test Runner Resource Configurations
+### <a name="test-runner-configs"></a>Test Runner Resource Configurations
 
 The `Test Runner Framework` consumes a number of resource configuration files each with its own `json` specification. 
 
@@ -178,7 +181,8 @@ The `Test Runner Framework` consumes a number of resource configuration files ea
  * Test Script Specification
  * Test Configuration
 
-#### Server Specification
+
+#### <a name="test-runner-server-spec"></a>Server Specification
 
 Server specification files must reside in the `src/main/resources/servers` directory. The base URL of each application has a corresponding `json` property <code><i>service</i>Uri</code>. The supported <code><i>service</i></code> codes are <code><i>buffer, catalog, datarepo, drsHub, externalCredentialsManager, rawls, sam, workspaceManager</i></code>. 
 
@@ -204,7 +208,9 @@ The `name` and `description` properties are required and are used to provide som
 
 For now, set both `skipDeployment` and `skipKubernetes` properties to `true` since the `Sam` application has already been deployed to `BEE` and we are not modifying the deployment during test flight.
 
-We will come back to the `testRunnerServiceAccountFile` property later.
+The `testRunnerServiceAccountFile` property is described in the [Service Account Specification](#test-runner-service-account-spec) section below.
+
+#### <a name="test-runner-service-account-spec"></a>Service Account Specification
 
 ### Summary
 
