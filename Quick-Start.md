@@ -197,7 +197,7 @@ For example, to configure the base URL of the `Sam` application in one of the `B
   "samUri": "https://sam.fiab-ichang-comic-lizard.bee.envs-terra.bio",
 
   "deploymentScript": {},
-  "testRunnerServiceAccountFile": "testrunner-qa.json",
+  "testRunnerServiceAccountFile": "testrunner-sa.json",
 
   "skipDeployment": true,
   "skipKubernetes": true
@@ -211,6 +211,10 @@ For now, set both `skipDeployment` and `skipKubernetes` properties to `true` sin
 The `testRunnerServiceAccountFile` property is described in the [Service Account Specification](#test-runner-service-account-spec) section below.
 
 #### <a name="test-runner-service-account-spec"></a>Service Account Specification
+
+Service account specification files must reside in the `src/main/resources/serviceaccounts` directory.
+
+In the server specification file `sam-ichang-comic-lizard-bee.json` above, the `testRunnerServiceAccountFile` property references the name of a service account specification file in `src/main/resources/serviceaccounts`: `testrunner-sa.json`.
 
 ### Summary
 
