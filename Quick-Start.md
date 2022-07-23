@@ -184,7 +184,7 @@ Server specification files must reside in the `src/main/resources/servers` direc
 
 For example, to configure the base URL of the `Sam` application in one of the `BEE` environments, we will include the <code><i>sam</i>Uri</code> property as shown in the `sam-ichang-comic-lizard-bee.json` file below. The `name` and `description` properties are required and are used to provide some easily identifiable information. 
 
-For now, set both `skipDeployment` and `skipKubernetes` properties to `true` since the `Sam` application has already been deployed to `BEE` and we are not modifying the deployment.
+For now, set both `skipDeployment` and `skipKubernetes` properties to `true` since the `Sam` application has already been deployed to `BEE` and we are not modifying the deployment during test flight.
 
 `src/main/resources/servers/sam-ichang-comic-lizard-bee.json`
 ```json
