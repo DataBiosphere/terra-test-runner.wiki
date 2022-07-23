@@ -171,7 +171,7 @@ class GetSamSystemStatus extends TestScript {
 
 ### <a name="sbt-test-runner-configs"></a>Test Runner Resource Configurations
 
-The `Test Runner Framework` consumes a number of resource configuration files, each with its own `json` specification. 
+The `Test Runner Framework` consumes a number of resource configuration files each with its own `json` specification. 
 
  * Server Specification
  * Service Account Specification
