@@ -266,8 +266,33 @@ Test Configuration files must be placed under the `src/main/resources/configs` d
 
 A test configuration represents a test scenario consisting of single or multiple test script specifications (see [Test Script Specification](#test-runner-test-script-spec) section). 
 
-The test configuration also references the name of the server specification file which contains service URLs (see [Server Specification](#test-runner-server-spec) section).
+The test configuration also references the name of the server specification file with configured service URLs (see [Server Specification](#test-runner-server-spec) section).
 
+The following `json` file is a test configuration which uses the server specification [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) (`serverSpecificationFile` property). 
+
+<a name="test-runner-test-config-sample"></a>
+`test-runner/src/main/resources/configs/perf/GetSamSystemStatus.json`
+```json
+{
+  "name": "GetSamSystemStatus",
+  "description": "Call the Sam getSystemStatus multiple times. No authentication required.",
+  "serverSpecificationFile": "sam-ichang-comic-lizard-bee.json",
+  "kubernetes": {},
+  "application": {},
+  "testScripts": [
+    {
+      "name": "GetSamSystemStatus",
+      "numberOfUserJourneyThreadsToRun": 10,
+      "userJourneyThreadPoolSize": 2,
+      "expectedTimeForEach": 5,
+      "expectedTimeForEachUnit": "SECONDS"
+    }
+  ],
+  "testUserFiles": []
+}
+```
+
+The `testScripts` property contains a single test script specification  referencing the name of the test class (`GetSamSystemStatus`) in `scripts/testscripts` directory. Test Runner will schedule 10 concurrent threads of `GetSamSystemStatus::userJourney` method to run in a thread pool of size 2. A 5-second allowance is given for each thread to run.
 
 #### <a name="test-runner-test-suite"></a>Test Suite
 
