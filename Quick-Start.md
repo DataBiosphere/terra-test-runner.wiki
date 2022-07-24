@@ -114,6 +114,8 @@ Please note that a proper test class must
 
 Here's the code snippet for `GetSamSystemStatus.scala`. The `userJourney` was intentionally designed to simulate failures on first 2 tries in order to illustrate the `Test Runner` retry logic.
 
+<a name="test-runner-get-sam-system-status-scala"></a>
+`test-runner/src/main/scala/scripts/testscripts/GetSamSystemStatus.scala`
 ```scala
 package scripts.testscripts
 
@@ -253,10 +255,10 @@ For now, we will put a placeholder file `testrunner-sa.json` under `test-runner/
 
 Test Script Specification allows the following properties to be set for individual test class. These properties could potentially be used for benchmarking and tuning purposes.
 
- * `numberOfUserJourneyThreadsToRun` - the total number of user journey threads to execute
- * `userJourneyThreadPoolSize` - the thread pool size allocated for running user journey threads (between 1 and `numberOfUserJourneyThreadsToRun`)
+ * `numberOfUserJourneyThreadsToRun` - total number of user journey threads to execute
+ * `userJourneyThreadPoolSize` - allocated thread pool size for concurrent user journey threads (between 1 and `numberOfUserJourneyThreadsToRun`)
  * `expectedTimeForEachUnit` - quoted strings of `java.util.concurrent.TimeUnit` enums: `"DAYS", "HOURS", "MICROSECONDS", "MILLISECONDS", "MINUTES", "NANOSECONDS", "SECONDS"`
- * `expectedTimeForEach` - time allocated for each user journey thread (in units of `expectedTimeForEachUnit`)
+ * `expectedTimeForEach` - the max duration the thread pool will last (roughly `numberOfUserJourneyThreadsToRun` * `expectedTimeForEach`) in units of `expectedTimeForEachUnit`
 
 Please refer to the [Test Configuration](#test-runner-test-config) section for more details on test script specification.
 
@@ -268,7 +270,7 @@ A test configuration represents a test scenario consisting of single or multiple
 
 The test configuration also references the name of the server specification file with configured service URLs (see [Server Specification](#test-runner-server-spec) section).
 
-The following `json` file is a test configuration which uses the server specification [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) (`serverSpecificationFile` property). 
+The following test configuration file has been configured (`serverSpecificationFile` property) with server specification file [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample). 
 
 <a name="test-runner-test-config-sample"></a>
 `test-runner/src/main/resources/configs/perf/GetSamSystemStatus.json`
@@ -292,7 +294,15 @@ The following `json` file is a test configuration which uses the server specific
 }
 ```
 
-The `testScripts` property contains a single test script specification  referencing the name of the test class (`GetSamSystemStatus`) in `scripts/testscripts` directory. Test Runner will schedule 10 concurrent threads of `GetSamSystemStatus::userJourney` method to run in a thread pool of size 2. A 5-second allowance is given for each thread to run.
+The `testScripts` property contains a single test script specification referencing the name of the test class [`GetSamSystemStatus`](#test-runner-get-sam-system-status-scala) (`name` property) in `scripts/testscripts` directory. 
+
+In the above example, `Test Runner` will schedule 10 `GetSamSystemStatus::userJourney` threads with a concurrency of 2. The thread pool will last roughly 50 seconds maximum.
+
+The top-level `name` and `description` properties are used to identify the test scenario.
+
+The `kubernetes` and `application` properties are for the `Test Runner` to connect and make modifications to the application deployment in the cluster if desired. They are left `{}` since we are not modifying any deployment. 
+
+The `testUserFiles` property contains user credentials. It is `[]` because the `/status` endpoint does not require authentication.
 
 #### <a name="test-runner-test-suite"></a>Test Suite
 
