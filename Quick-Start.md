@@ -176,10 +176,10 @@ class GetSamSystemStatus extends TestScript {
 
 The `Test Runner Framework` consumes a number of resource configuration files each with its own `json` specification. 
 
- * Server Specification
- * Service Account Specification
- * Test Script Specification
- * Test Configuration
+ * [Server Specification](#test-runner-server-spec)
+ * [Service Account Specification](#test-runner-service-account-spec)
+ * [Test Configuration](#test-runner-test-config)
+ * [Test Suite](#test-runner-test-suite)
 
 
 #### <a name="test-runner-server-spec"></a>Server Specification
@@ -238,13 +238,17 @@ The `Test Runner` service account is a Google Service Account with special permi
  * uploading test results to Cloud Storage
  * modifying application deployment
 
-We will put a placeholder file `testrunner-sa.json` under `test-runner/src/main/resources/rendered` directory since we are going to skip uploading test results and since `skipDeployment` and `skipKubernetes` were both set to `true`.
+For now, we will put a placeholder file `testrunner-sa.json` under `test-runner/src/main/resources/rendered` directory since we are going to skip uploading test results and since `skipDeployment` and `skipKubernetes` were both set to `true`.
 
 <a name="test-runner-sa-placeholder"></a>
 `test-runner/src/main/resources/rendered/testrunner-sa.json`
 ```json
 {}
 ```
+
+#### <a name="test-runner-test-config></a>Test Configuration
+
+#### <a name="test-runner-test-suite"></a>Test Suite
 
 ### Summary
 
