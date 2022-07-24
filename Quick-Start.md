@@ -238,7 +238,7 @@ The `Test Runner` service account is a Google Service Account with special permi
  * uploading test results to Cloud Storage
  * modifying application deployment
 
-We will put a placeholder file `testrunner-sa.json` under `test-runner/src/main/resources/rendered` directory since we are going to skip uploading test results and since both `skipDeployment` and `skipKubernetes` were set to `true`.
+We will put a placeholder file `testrunner-sa.json` under `test-runner/src/main/resources/rendered` directory since we are going to skip uploading test results and since `skipDeployment` and `skipKubernetes` were both set to `true`.
 
 <a name="test-runner-sa-placeholder"></a>
 `test-runner/src/main/resources/rendered/testrunner-sa.json`
