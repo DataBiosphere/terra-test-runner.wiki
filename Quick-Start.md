@@ -246,7 +246,7 @@ For now, we will put a placeholder file `testrunner-sa.json` under `test-runner/
 {}
 ```
 
-#### <a name="test-runner-test-config></a>Test Configuration
+#### <a name="test-runner-test-config"></a>Test Configuration
 
 #### <a name="test-runner-test-suite"></a>Test Suite
 
