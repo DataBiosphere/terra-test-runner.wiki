@@ -13,6 +13,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
     * [Service Account Specification](#test-runner-service-account-spec)
     * [Test Script Specification](#test-runner-test-script-spec)
     * [Test Configuration](#test-runner-test-config)
+    * [Test Suite](#test-runner-test-suite)
 
 # Gradle
 
