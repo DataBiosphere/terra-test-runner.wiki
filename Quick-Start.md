@@ -188,6 +188,7 @@ Server specification files must reside in the `src/main/resources/servers` direc
 
 For example, to configure the base URL of the `Sam` application in one of the `BEE` environments, we will include the <code><i>sam</i>Uri</code> property as shown in the `sam-ichang-comic-lizard-bee.json` file below. 
 
+<a name="test-runner-server-spec-sample"></a>
 `src/main/resources/servers/sam-ichang-comic-lizard-bee.json`
 ```json
 {
@@ -214,7 +215,23 @@ The `testRunnerServiceAccountFile` property is described in the [Service Account
 
 Service account specification files must reside in the `src/main/resources/serviceaccounts` directory.
 
-In the server specification file `sam-ichang-comic-lizard-bee.json` above, the `testRunnerServiceAccountFile` property references the name of a service account specification file in `src/main/resources/serviceaccounts`: `testrunner-sa.json`.
+In the Server Specification section, the `testRunnerServiceAccountFile` property in [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) is used to reference a service account specification file `testrunner-sa.json` as shown below.
+
+<a name="test-runner-service-account-spec-sample"></a>
+`src/main/resources/serviceaccounts/testrunner-sa.json`
+```json
+{
+  "name": "testrunner-perf@broad-dsde-perf.iam.gserviceaccount.com",
+  "jsonKeyFilename": "testrunner-sa.json",
+  "jsonKeyDirectoryPath": "test-runner/src/main/resources/rendered"
+}
+```
+
+The `jsonKeyFilename` property is the name of the file that contains the `json`-formatted service account key. 
+
+Service account keys can be placed anywhere within the project file system.
+
+The `jsonKeyDirectoryPath` property is the file system path to the service account key. Relative path should only be used and is resolved through the project root directory.
 
 ### Summary
 
