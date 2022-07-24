@@ -255,14 +255,18 @@ Test Script Specification allows the following properties to be set for individu
 
  * `numberOfUserJourneyThreadsToRun` - the total number of user journey threads to execute
  * `userJourneyThreadPoolSize` - the thread pool size allocated for running user journey threads (between 1 and `numberOfUserJourneyThreadsToRun`)
- * `expectedTimeForEachUnit` - quoted strings of `java.util.concurrent.TimeUnit` enums: `"DAYS", HOURS, MICROSECONDS, MILLISECONDS, MINUTES, NANOSECONDS, SECONDS`
+ * `expectedTimeForEachUnit` - quoted strings of `java.util.concurrent.TimeUnit` enums: `"DAYS", "HOURS", "MICROSECONDS", "MILLISECONDS", "MINUTES", "NANOSECONDS", "SECONDS"`
  * `expectedTimeForEach` - time allocated for each user journey thread (in units of `expectedTimeForEachUnit`)
 
 Please refer to the [Test Configuration](#test-runner-test-config) section for more details on test script specification.
 
 #### <a name="test-runner-test-config"></a>Test Configuration
 
-Test Configuration files must be placed under the `src/main/resources/configs` directory or its subdirectory. A test configuration represents a test scenario consisting of single or multiple test script specifications.
+Test Configuration files must be placed under the `src/main/resources/configs` directory or its subdirectory. 
+
+A test configuration represents a test scenario consisting of single or multiple test script specifications (see [Test Script Specification](#test-runner-test-script-spec) section). 
+
+The test configuration also references the name of the server specification file which contains service URLs (see [Server Specification](#test-runner-server-spec) section).
 
 
 #### <a name="test-runner-test-suite"></a>Test Suite
