@@ -11,7 +11,8 @@ The `Test Runner Framework` can be installed through dependency declaration for 
   * [Test Runner Resource Configurations](#test-runner-configs)
     * [Server Specification](#test-runner-server-spec)
     * [Service Account Specification](#test-runner-service-account-spec)
-    
+    * [Test Script Specification](#test-runner-test-script-spec)
+    * [Test Configuration](#test-runner-test-config)
 
 # Gradle
 
@@ -178,6 +179,7 @@ The `Test Runner Framework` consumes a number of resource configuration files ea
 
  * [Server Specification](#test-runner-server-spec)
  * [Service Account Specification](#test-runner-service-account-spec)
+ * [Test Script Specification](#test-runner-test-script-spec)
  * [Test Configuration](#test-runner-test-config)
  * [Test Suite](#test-runner-test-suite)
 
@@ -233,7 +235,7 @@ Service account keys can be placed anywhere within the project file system.
 
 The `jsonKeyDirectoryPath` property is the path to the service account key. Relative path should only be used and is resolved through the project root directory.
 
-The `Test Runner` service account is a Google Service Account with special permissions for 
+The `Test Runner` service account is a Google Service Account for carrying out the following responsibilities  
 
  * uploading test results to Cloud Storage
  * modifying application deployment
@@ -246,7 +248,21 @@ For now, we will put a placeholder file `testrunner-sa.json` under `test-runner/
 {}
 ```
 
+#### <a name="test-runner-test-script-spec"></a>Test Script Specification
+
+Test Script Specification allows the following properties to be set for individual test class. These properties could potentially be used for benchmarking and tuning purposes.
+
+ * `numberOfUserJourneyThreadsToRun` - the total number of user journey threads to execute
+ * `userJourneyThreadPoolSize` - the thread pool size allocated for running user journey threads (between 1 and `numberOfUserJourneyThreadsToRun`)
+ * `expectedTimeForEachUnit` - quoted strings of `java.util.concurrent.TimeUnit` enums: `"DAYS", HOURS, MICROSECONDS, MILLISECONDS, MINUTES, NANOSECONDS, SECONDS`
+ * `expectedTimeForEach` - time allocated for each user journey thread (in units of `expectedTimeForEachUnit`)
+
+Please refer to the [Test Configuration](#test-runner-test-config) section for more details on test script specification.
+
 #### <a name="test-runner-test-config"></a>Test Configuration
+
+Test Configuration files must be placed under the `src/main/resources/configs` directory or its subdirectory. A test configuration represents a test scenario consisting of single or multiple test script specifications.
+
 
 #### <a name="test-runner-test-suite"></a>Test Suite
 
