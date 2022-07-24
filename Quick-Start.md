@@ -215,7 +215,7 @@ The `testRunnerServiceAccountFile` property is described in the [Service Account
 
 Service account specification files must reside in the `src/main/resources/serviceaccounts` directory.
 
-In the Server Specification section, the `testRunnerServiceAccountFile` property in [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) is used to reference a service account specification file `testrunner-sa.json` as shown below.
+The `testRunnerServiceAccountFile` property in [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) references a service account specification file `testrunner-sa.json` with the following structure.
 
 <a name="test-runner-service-account-spec-sample"></a>
 `src/main/resources/serviceaccounts/testrunner-sa.json`
@@ -231,7 +231,20 @@ The `jsonKeyFilename` property is the name of the file that contains the `json`-
 
 Service account keys can be placed anywhere within the project file system.
 
-The `jsonKeyDirectoryPath` property is the file system path to the service account key. Relative path should only be used and is resolved through the project root directory.
+The `jsonKeyDirectoryPath` property is the path to the service account key. Relative path should only be used and is resolved through the project root directory.
+
+The `Test Runner` service account is a Google Service Account with special permissions for 
+
+ * uploading test results to Cloud Storage
+ * modifying application deployment
+
+We will put a placeholder file `testrunner-sa.json` under `test-runner/src/main/resources/rendered` directory since we are going to skip uploading test results and since both `skipDeployment` and `skipKubernetes` were set to `true`.
+
+<a name="test-runner-sa-placeholder"></a>
+`test-runner/src/main/resources/rendered/testrunner-sa.json`
+```json
+{}
+```
 
 ### Summary
 
