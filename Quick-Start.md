@@ -187,6 +187,9 @@ The `Test Runner Framework` consumes a number of resource configuration files ea
  * [Test Configuration](#test-runner-test-config)
  * [Test Suite](#test-runner-test-suite)
 
+All resource files must reside under the `src/main/resources` directory as shown in the following diagram.
+
+!['Test Runner Resources'](https://drive.google.com/uc?export=view&id=1Satv76TVTyfenyFmSp97IpR3Z7iuEqGW)
 
 #### <a name="test-runner-server-spec"></a>Server Specification
 
