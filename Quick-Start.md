@@ -1079,6 +1079,14 @@ The file `FULL_testRunOutput.json` contains all the test results as shown below.
 
 ### <a name="test-runner-user-auth"></a>User Authentication
 
+Many tests require test users authentication, their credentials are specified in the `src/main/resources/testusers` directory.
+
+The following screenshots show a new test class `GetProxyGroup` that requires user authentication. The additional files needed are surrounded by red boxes.
+
+!['Test User Authentication'](https://drive.google.com/uc?export=view&id=1LpzqzfNPVSm57caLS4mkz6qN3vCMJNLK)
+
+!['Test User Authentication'](https://drive.google.com/uc?export=view&id=194gNwa97-0s-k_THU4eSEEOY2Cy7AMNk)
+
 ### Summary
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
