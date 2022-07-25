@@ -15,6 +15,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
     * [Test Script Specification](#test-runner-test-script-spec)
     * [Test Configuration](#test-runner-test-config)
     * [Test Suite](#test-runner-test-suite)
+  * [User Authentication](#test-runner-user-auth)
 
 # Gradle
 
@@ -1076,6 +1077,7 @@ The file `FULL_testRunOutput.json` contains all the test results as shown below.
 }
 ```
 
+### <a name="test-runner-user-auth"></a>User Authentication
 
 ### Summary
 
