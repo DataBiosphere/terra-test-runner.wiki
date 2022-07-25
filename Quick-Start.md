@@ -266,11 +266,9 @@ Please refer to the [Test Configuration](#test-runner-test-config) section for m
 
 Test Configuration files must be placed under the `src/main/resources/configs` directory or its subdirectory. 
 
-A test configuration represents a test scenario consisting of single or multiple test script specifications (see [Test Script Specification](#test-runner-test-script-spec) section). 
+A test configuration represents a test scenario consisting of a collection of test script specifications (see [Test Script Specification](#test-runner-test-script-spec) section). In addition, the test configuration references the server specification file that contains service URLs (see [Server Specification](#test-runner-server-spec) section).
 
-The test configuration also references the name of the server specification file with configured service URLs (see [Server Specification](#test-runner-server-spec) section).
-
-The following test configuration file has been configured (`serverSpecificationFile` property) with server specification file [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample). 
+The test configuration file below has been configured (`serverSpecificationFile` property) with server specification file [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample). 
 
 <a name="test-runner-test-config-sample"></a>
 `test-runner/src/main/resources/configs/perf/GetSamSystemStatus.json`
@@ -294,17 +292,34 @@ The following test configuration file has been configured (`serverSpecificationF
 }
 ```
 
-The `testScripts` property contains a single test script specification referencing the name of the test class [`GetSamSystemStatus`](#test-runner-get-sam-system-status-scala) (`name` property) in `scripts/testscripts` directory. 
+The `testScripts` property contains a single test script specification referencing the name of the test class [`GetSamSystemStatus`](#test-runner-get-sam-system-status-scala) (`name` property) under the `scripts/testscripts` directory. It directs `Test Runner` to schedule 10 `GetSamSystemStatus::userJourney` threads with a concurrency of 2. The corresponding thread pool will last roughly 50 seconds maximum.
 
-In the above example, `Test Runner` will schedule 10 `GetSamSystemStatus::userJourney` threads with a concurrency of 2. The thread pool will last roughly 50 seconds maximum.
+The `name` and `description` properties of the test configuration are used to identify the test scenario.
 
-The top-level `name` and `description` properties are used to identify the test scenario.
+The `kubernetes` and `application` properties provide cluster url and application deployment metadata to `Test Runner`. They are set to `{}` since no application deployment will be modified.
 
-The `kubernetes` and `application` properties are for the `Test Runner` to connect and make modifications to the application deployment in the cluster if desired. They are left `{}` since we are not modifying any deployment. 
-
-The `testUserFiles` property contains user credentials. It is `[]` because the `/status` endpoint does not require authentication.
+User credentials are referenced by `testUserFiles` property. It is set to `[]` because `GetSamSystemStatus` does not require authentication. Later we will add another test scenario that requires user authentication.
 
 #### <a name="test-runner-test-suite"></a>Test Suite
+
+Test Suite files must be placed under the `src/main/resources/suites` directory or its subdirectory.
+
+A test suite represents a collection of test configurations. The `serverSpecificationFile` properties in test configurations are overwritten by the `serverSpecificationFile` property of their test suite. 
+
+The test suite file `[FullPerf.json](#test-runner-test-suite-sample)` below defines [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) as the master server specification. The `testConfigurationFiles` property references the path of the test configuration files (relative to `src/main/resources/configs`) to be included in the test suite.
+
+<a name="test-runner-test-suite-sample"></a>
+`test-runner/src/main/resources/suites/perf/FullPerf.json`
+```json
+{
+  "name": "FullPerf",
+  "description": "All perf tests",
+  "serverSpecificationFile": "sam-ichang-comic-lizard-bee.json",
+  "testConfigurationFiles": [
+    "perf/GetSamSystemStatus.json"
+  ]
+}
+```
 
 ### Summary
 
