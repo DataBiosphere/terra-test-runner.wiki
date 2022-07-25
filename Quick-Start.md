@@ -862,6 +862,203 @@ The test results will be sent to the local directory `/tmp/testrunner` as shown 
 
 !['New build.sbt'](https://drive.google.com/uc?export=view&id=1_1uz5rrIdAXHa0iWul1ceq9ZU2BAwhUL)
 
+The file `FULL_testRunOutput.json` contains all the test results as shown below.
+
+```json
+{
+  "testConfiguration" : {
+    "name" : "GetSamSystemStatus",
+    "description" : "Call the Sam getSystemStatus multiple times. No authentication required.",
+    "serverSpecificationFile" : "sam-ichang-comic-lizard-bee.json",
+    "billingAccount" : null,
+    "isFunctional" : false,
+    "resourceFileName" : "perf/GetSamSystemStatus.json",
+    "testUserFiles" : [ ],
+    "server" : {
+      "name" : "sam-ichang-comic-lizard-bee",
+      "description" : "Sam BEE",
+      "samUri" : "https://sam.fiab-ichang-comic-lizard.bee.envs-terra.bio",
+      "datarepoUri" : null,
+      "samResourceIdForDatarepo" : null,
+      "bufferUri" : null,
+      "bufferClientServiceAccountFile" : null,
+      "bufferClientServiceAccount" : null,
+      "workspaceManagerUri" : null,
+      "externalCredentialsManagerUri" : null,
+      "catalogUri" : null,
+      "cluster" : null,
+      "testRunnerServiceAccountFile" : "testrunner-sa.json",
+      "testRunnerServiceAccount" : {
+        "name" : "testrunner-perf@broad-dsde-perf.iam.gserviceaccount.com",
+        "jsonKeyDirectoryPath" : "test-runner/src/main/resources/rendered",
+        "jsonKeyFilename" : "testrunner-sa.json"
+      },
+      "testRunnerK8SServiceAccountFile" : null,
+      "testRunnerK8SServiceAccount" : null,
+      "deploymentScript" : {
+        "name" : "",
+        "scriptClass" : null,
+        "parameters" : [ "{}" ]
+      },
+      "skipKubernetes" : true,
+      "skipDeployment" : true,
+      "versionScripts" : null
+    },
+    "kubernetes" : {
+      "numberOfInitialPods" : null
+    },
+    "application" : {
+      "maxStairwayThreads" : 20,
+      "maxBulkFileLoad" : 1000000,
+      "maxBulkFileLoadArray" : 1000000,
+      "loadConcurrentFiles" : 80,
+      "loadConcurrentIngests" : 2,
+      "loadDriverWaitSeconds" : 1,
+      "loadHistoryCopyChunkSize" : 1000,
+      "loadHistoryWaitSeconds" : 2
+    },
+    "testScripts" : [ {
+      "name" : "GetSamSystemStatus",
+      "numberOfUserJourneyThreadsToRun" : 10,
+      "userJourneyThreadPoolSize" : 2,
+      "expectedTimeForEach" : 5,
+      "expectedTimeForEachUnit" : "SECONDS",
+      "expectedTimeForEachUnitObj" : "SECONDS",
+      "description" : "GetSamSystemStatus",
+      "parameters" : [ "{}" ]
+    } ],
+    "testUsers" : [ ],
+    "disruptiveScript" : null
+  },
+  "testScriptResults" : [ {
+    "userJourneyResults" : [ {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-1",
+      "completed" : true,
+      "elapsedTimeNS" : 5054807011,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-2",
+      "completed" : true,
+      "elapsedTimeNS" : 5054806502,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-1",
+      "completed" : true,
+      "elapsedTimeNS" : 4377778063,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-2",
+      "completed" : true,
+      "elapsedTimeNS" : 4377741988,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-2",
+      "completed" : true,
+      "elapsedTimeNS" : 4402714351,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-1",
+      "completed" : true,
+      "elapsedTimeNS" : 4402702011,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-2",
+      "completed" : true,
+      "elapsedTimeNS" : 4380956060,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-1",
+      "completed" : true,
+      "elapsedTimeNS" : 4381001615,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-2",
+      "completed" : true,
+      "elapsedTimeNS" : 4374119771,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    }, {
+      "userJourneyDescription" : "GetSamSystemStatus",
+      "threadName" : "pool-9-thread-1",
+      "completed" : true,
+      "elapsedTimeNS" : 4374096560,
+      "exceptionWasThrown" : false,
+      "exceptionStackTrace" : "java.lang.Exception: Service hanged\n\tat scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)\n\tat bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)\n\tat bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)\n\tat bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)\n\tat bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)\n\tat bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)\n\tat java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n",
+      "exceptionMessage" : "Service hanged\nService hanged",
+      "retryAttempts" : 2
+    } ],
+    "testScriptName" : "GetSamSystemStatus",
+    "testScriptDescription" : "GetSamSystemStatus"
+  } ],
+  "testScriptResultSummaries" : [ {
+    "testScriptName" : "GetSamSystemStatus",
+    "testScriptDescription" : "GetSamSystemStatus",
+    "elapsedTimeStatistics" : {
+      "min" : 4374.09656,
+      "max" : 5054.807011,
+      "mean" : 4518.0723932,
+      "standardDeviation" : 283.0785448998904,
+      "median" : 4380.978837500001,
+      "percentile95" : 5054.807011,
+      "percentile99" : 5054.807011,
+      "sum" : 45180.72393199999
+    },
+    "totalRun" : 10,
+    "numCompleted" : 10,
+    "numExceptionsThrown" : 0,
+    "isFailure" : false
+  } ],
+  "versionScriptResults" : null,
+  "id" : "3c7e545b-3abd-4a1c-bb9a-7e9d04971efa",
+  "startTime" : 1658716629936,
+  "startUserJourneyTime" : 1658716629939,
+  "endUserJourneyTime" : 1658716652533,
+  "endTime" : 1658716652569,
+  "startTimestamp" : "2022-07-25T02:37:09.0000936Z",
+  "startUserJourneyTimestamp" : "2022-07-25T02:37:09.0000939Z",
+  "endUserJourneyTimestamp" : "2022-07-25T02:37:32.0000533Z",
+  "endTimestamp" : "2022-07-25T02:37:32.0000569Z",
+  "testSuiteName" : "FullPerf",
+  "githubRunId" : null,
+  "githubRepository" : null,
+  "githubServerUrl" : null
+}
+```
 
 
 ### Summary
