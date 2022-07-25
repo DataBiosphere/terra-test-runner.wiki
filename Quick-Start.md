@@ -42,6 +42,7 @@ Now open the `project/Settings.scala` file as shown below. Take note of the `art
 
 Open the `build.sbt` file, copy and paste the code below, save the changes.
 
+<a name="build-sbt"></a>
 ```scala
 val samVersion  = "0.1-bf9c033-SNAP"
 val testRunnerVersion = "0.1.6-SNAPSHOT"
@@ -102,11 +103,11 @@ libraryDependencies ++= Seq("bio.terra" % "terra-test-runner" % testRunnerVersio
 
 ### <a name="sbt-sample-code-1"></a>Building a Test Class for `Sam` API `getSystemStatus` (`/status` endpoint)
 
-In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram. For now, just focus on manually creating the `src/main/scala` folder structure as shown. Don't worry about the `resources` folder yet.
+In the `test-runner` subproject, create a Scala class `GetSamSystemStatus.scala` as shown in the following diagram. For now, just focus on manually creating the `src/main/scala` folder structure as shown below. The [Test Runner Resource Configurations](#test-runner-configs) section will talk about all other resources in the `src/main/resources` folder.
 
 !['GetSamSystemStatus'](https://drive.google.com/uc?export=view&id=1-okHrJoxU5RkjZWF1upHZV7ncFpniPfM)
 
-Please note that a proper test class must
+A proper test class must
 
  * reside in the `scripts.testscripts` package
  * inherit from base class `bio.terra.testrunner.runner.TestScript`
@@ -323,9 +324,11 @@ The `testConfigurationFiles` property is the collection of test configuration fi
 }
 ```
 
-### <a name="test-runner-launch-test"></a>Launching Test
+### <a name="test-runner-launch-test"></a>Launching Test Configuration / Test Suite
 
-Open a shell, copy and paste the following `sbt` command and hit `Return`
+We can load a test configuration or test suite into `Test Runner` and launch tests through `sbt` command.
+
+Open a shell, copy and paste the one of the following `sbt` commands and hit `Return`.
 
 ```bash
 sbt "testRunner/runMain bio.terra.testrunner.common.commands.RunTest suites/perf/FullPerf.json /tmp/testrunner"
@@ -335,7 +338,16 @@ sbt "testRunner/runMain bio.terra.testrunner.common.commands.RunTest suites/perf
 sbt "testRunner/runMain bio.terra.testrunner.common.commands.RunTest configs/perf/GetSamSystemStatus.json /tmp/testrunner"
 ```
 
-If everything goes well, you will see a console output similar to this
+Here's the meaning of various arguments in the `sbt` command string
+
+ * `testRunner/runMain` - `testRunner` is the subproject ID (see [`build.sbt`](#build-sbt)) and `runMain` is a `Scala` task 
+ * `bio.terra.testrunner.common.commands.RunTest` - `Test Runner` test driver
+ * Positional arguments to `RunTest`
+   * `configs/perf/GetSamSystemStatus.json` - test configuration (1st positional input arg to the main method of `RunTest`)
+   * `suites/perf/FullPerf.json` - test suite (1st positional input arg to the main method of `RunTest`)
+   * `/tmp/testrunner` - the local directory to store `Test Runner` results (must be an absolute path)
+
+If everything goes well, `Test Runner` will output a console log similar to those below. 
 
 ```console
 [info] welcome to sbt 1.6.2 (AdoptOpenJDK Java 11.0.11)
@@ -836,6 +848,15 @@ FAILED test configurations
 
 [success] Total time: 30 s, completed Jul 24, 2022, 10:55:20 PM
 ```
+
+The log demonstrates a number of `Test Runner` features 
+
+ * Retry logic
+ * User journey threads
+ * Thread concurrency
+ * `setup()` and `cleanup()` both executed once per test script (not per thread)
+
+
 
 ### Summary
 
