@@ -268,7 +268,7 @@ Test Configuration files must be placed under the `src/main/resources/configs` d
 
 A test configuration represents a test scenario consisting of a collection of test script specifications (see [Test Script Specification](#test-runner-test-script-spec) section). In addition, the test configuration references the server specification file that contains service URLs (see [Server Specification](#test-runner-server-spec) section).
 
-The test configuration file below has been configured (`serverSpecificationFile` property) with server specification file [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample). 
+The test configuration file below has been configured (`serverSpecificationFile` property) with server specification file [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample). Relative path must be used, it is resolved through the `src/main/resources/servers` directory.
 
 <a name="test-runner-test-config-sample"></a>
 `test-runner/src/main/resources/configs/perf/GetSamSystemStatus.json`
@@ -304,9 +304,11 @@ User credentials are referenced by `testUserFiles` property. It is set to `[]` b
 
 Test Suite files must be placed under the `src/main/resources/suites` directory or its subdirectory.
 
-A test suite represents a collection of test configurations. The `serverSpecificationFile` properties in test configurations are overwritten by the `serverSpecificationFile` property of their test suite. 
+A test suite is simply a collection of test configurations. The `serverSpecificationFile` properties in test configurations are overwritten by their test suite `serverSpecificationFile` property. Relative path must be used, it is resolved through the `src/main/resources/servers` directory.
 
-The test suite file `[FullPerf.json](#test-runner-test-suite-sample)` below defines [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) as the master server specification. The `testConfigurationFiles` property references the path of the test configuration files (relative to `src/main/resources/configs`) to be included in the test suite.
+The test suite file [`FullPerf.json`](#test-runner-test-suite-sample) references [`sam-ichang-comic-lizard-bee.json`](#test-runner-server-spec-sample) as the master server specification. 
+
+The `testConfigurationFiles` property is the collection of test configuration files included in the test suite. Relative paths must be used, they are resolved through the `src/main/resources/configs` directory.
 
 <a name="test-runner-test-suite-sample"></a>
 `test-runner/src/main/resources/suites/perf/FullPerf.json`
