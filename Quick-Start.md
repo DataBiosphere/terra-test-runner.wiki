@@ -340,14 +340,16 @@ sbt "testRunner/runMain bio.terra.testrunner.common.commands.RunTest configs/per
 
 Here's the meaning of various arguments in the `sbt` command string
 
- * `testRunner/runMain` - `testRunner` is the subproject ID (see [`build.sbt`](#build-sbt)) and `runMain` is a `Scala` task 
+ * `testRunner/runMain` - `testRunner` is the subproject ID (see [`build.sbt`](#build-sbt)) 
+   * `runMain` is a `Scala` task that specifies a main method/class to run
+   * `testRunner/runMain` specifies a a main method/class to run in the `testRunner` subproject
  * `bio.terra.testrunner.common.commands.RunTest` - `Test Runner` test driver
  * Positional arguments to `RunTest`
    * `configs/perf/GetSamSystemStatus.json` - test configuration (1st positional input arg to the main method of `RunTest`)
    * `suites/perf/FullPerf.json` - test suite (1st positional input arg to the main method of `RunTest`)
-   * `/tmp/testrunner` - the local directory to store `Test Runner` results (must be an absolute path)
+   * `/tmp/testrunner` - the absolute path of a local directory to store `Test Runner` results (2nd positional input arg to the main method of `RunTest`)
 
-If everything goes well, `Test Runner` will output a console log similar to those below. 
+If everything goes well, `Test Runner` will output a console log similar to the one below. 
 
 ```console
 [info] welcome to sbt 1.6.2 (AdoptOpenJDK Java 11.0.11)
@@ -855,6 +857,10 @@ The log demonstrates a number of `Test Runner` features
  * User journey threads
  * Thread concurrency
  * `setup()` and `cleanup()` both executed once per test script (not per thread)
+
+The test results will be sent to the local directory `/tmp/testrunner` as shown below:
+
+!['New build.sbt'](https://drive.google.com/uc?export=view&id=1_1uz5rrIdAXHa0iWul1ceq9ZU2BAwhUL)
 
 
 
