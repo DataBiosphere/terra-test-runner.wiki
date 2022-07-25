@@ -2,7 +2,7 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 * [Gradle](#gradle)
   * Under construction
-* Maven
+* [Maven](#maven)
   * Under construction
 * [Sbt](#sbt)
   * [Overview](#sbt-overview)
@@ -22,9 +22,13 @@ The `Test Runner Framework` can be installed through dependency declaration for 
 
 The following Java projects integrate `Test Runner Framework` using `Gradle` build tool.
 
- * [Data Catalog](https://github.com/DataBiosphere/terra-data-catalog/tree/main/integration)
+ * [Data Catalog](https://github.com/DataBiosphere/terra-data-catalog)
  * [External Credentials Manager](https://github.com/DataBiosphere/terra-external-credentials-manager)
  * [Workspace Manager](https://github.com/DataBiosphere/terra-workspace-manager)
+
+# Maven
+
+### <a name="maven-overview"></a>Under construction
 
 # Sbt
 
