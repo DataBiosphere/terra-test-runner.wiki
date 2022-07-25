@@ -1184,6 +1184,78 @@ Now manually create the following files.
 }
 ```
 
+We need a HTTP Client that supports user authentication so we will write a simple extension of the `Sam` `ApiClient` and call it `SamClient`.
+
+`test-runner/src/main/scala/scripts/client/SamClient.scala`
+```scala
+package scripts.client
+
+import bio.terra.testrunner.common.utils.AuthenticationUtils
+import bio.terra.testrunner.runner.config.{ServerSpecification, TestUserSpecification}
+import org.broadinstitute.dsde.workbench.client.sam.ApiClient
+import com.google.auth.oauth2.{AccessToken, GoogleCredentials}
+import org.slf4j.LoggerFactory
+
+class SamClient extends ApiClient {
+  val logger = LoggerFactory.getLogger(classOf[SamClient])
+
+  @throws(classOf[Exception])
+  def this(server: ServerSpecification, testUser: TestUserSpecification) {
+    this()
+    setBasePath(server.samUri)
+    if (testUser != null) {
+      val userCredential: GoogleCredentials = AuthenticationUtils
+        .getDelegatedUserCredential(testUser, AuthenticationUtils.userLoginScopes)
+
+      val accessToken: AccessToken = AuthenticationUtils.getAccessToken(userCredential)
+
+      if (accessToken != null) setAccessToken(accessToken.getTokenValue)
+      logger.info("Access token={}", accessToken)
+    }
+  }
+}
+```
+
+The test class `GetProxyGroup` will use the `SamClient` to make HTTP requests.
+
+`test-runner/src/main/scala/scripts/testscripts/GetProxyGroup.scala`
+```scala
+package scripts.testscripts
+
+import bio.terra.testrunner.runner.TestScript
+import bio.terra.testrunner.runner.config.TestUserSpecification
+import org.broadinstitute.dsde.workbench.client.sam.api.{GoogleApi, UsersApi}
+import org.slf4j.LoggerFactory
+import scripts.client.SamClient
+
+import java.util.List
+
+class GetProxyGroup extends TestScript{
+  val logger = LoggerFactory.getLogger(classOf[GetProxyGroup])
+
+  @throws(classOf[Exception])
+  override def setup(testUsers: List[TestUserSpecification]): Unit = {
+    logger.info("setup")
+  }
+
+  @throws(classOf[Exception])
+  override def userJourney(testUser: TestUserSpecification): Unit = {
+    val client = new SamClient(server, testUser)
+    val usersApi = new UsersApi(client)
+    val googleApi = new GoogleApi(client)
+    val userStatusInfo = usersApi.getUserStatusInfo()
+    val proxyGroup = googleApi.getProxyGroup(userStatusInfo.getUserEmail())
+    logger.info("User={}", userStatusInfo.getUserEmail())
+    logger.info("Proxy Group={}", proxyGroup)
+  }
+
+  @throws(classOf[Exception])
+  override def cleanup(testUsers: List[TestUserSpecification]): Unit = {
+    logger.info("cleanup")
+  }
+}
+```
+
 ### Summary
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
