@@ -28,7 +28,7 @@ The independent release test types and their definitions are still being activel
 
 * [[Quick Start|Quick Start]]
 
-* [[Test Configuration|Test Configuration]]
+
 
 
 
