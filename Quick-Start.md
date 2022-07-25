@@ -321,6 +321,520 @@ The test suite file `[FullPerf.json](#test-runner-test-suite-sample)` below defi
 }
 ```
 
+### <a name="test-runner-launch-test"></a>Launching Test
+
+Open a shell, copy and paste the following `sbt` command and hit `Return`
+
+```bash
+sbt "testRunner/runMain bio.terra.testrunner.common.commands.RunTest suites/perf/FullPerf.json /tmp/testrunner"
+```
+
+```bash
+sbt "testRunner/runMain bio.terra.testrunner.common.commands.RunTest configs/perf/GetSamSystemStatus.json /tmp/testrunner"
+```
+
+If everything goes well, you will see a console output similar to this
+
+```console
+[info] welcome to sbt 1.6.2 (AdoptOpenJDK Java 11.0.11)
+[info] loading global plugins from /Users/ichang/.sbt/1.0/plugins
+[info] loading settings for project sam-build from plugins.sbt ...
+[info] loading project definition from /Users/ichang/repos/broadinstitute/sam/project
+[info] loading settings for project root from build.sbt ...
+[info] set current project to sam (in build file:/Users/ichang/repos/broadinstitute/sam/)
+[info] running bio.terra.testrunner.common.commands.RunTest configs/perf/GetSamSystemStatus.json /tmp/scala-testrunner
+22:54:52.749 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - ==== READING IN TEST SUITE/CONFIGURATION(S) ====
+22:54:53.005 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Found a single test configuration: GetSamSystemStatus
+22:54:53.007 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.config.TestSuite - Validating the test configurations
+22:54:53.007 [sbt-bg-threads-1] DEBUG bio.terra.testrunner.runner.config.TestConfiguration - Validating the server, Kubernetes and application specifications
+22:54:53.007 [sbt-bg-threads-1] DEBUG bio.terra.testrunner.runner.config.TestConfiguration - Validating the test script specifications
+22:54:53.008 [sbt-bg-threads-1] DEBUG bio.terra.testrunner.runner.config.TestConfiguration - Validating the test user specifications
+22:54:53.008 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - ==== EXECUTING TEST CONFIGURATION (1) GetSamSystemStatus ====
+22:54:53.050 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - {
+  "name" : "GetSamSystemStatus",
+  "description" : "Call the Sam getSystemStatus multiple times. No authentication required.",
+  "serverSpecificationFile" : "sam-ichang-comic-lizard-bee.json",
+  "billingAccount" : null,
+  "isFunctional" : false,
+  "resourceFileName" : "perf/GetSamSystemStatus.json",
+  "testUserFiles" : [ ],
+  "server" : {
+    "name" : "sam-ichang-comic-lizard-bee",
+    "description" : "Sam BEE",
+    "samUri" : "https://sam.fiab-ichang-comic-lizard.bee.envs-terra.bio",
+    "datarepoUri" : null,
+    "samResourceIdForDatarepo" : null,
+    "bufferUri" : null,
+    "bufferClientServiceAccountFile" : null,
+    "bufferClientServiceAccount" : null,
+    "workspaceManagerUri" : null,
+    "externalCredentialsManagerUri" : null,
+    "catalogUri" : null,
+    "cluster" : null,
+    "testRunnerServiceAccountFile" : "testrunner-sa.json",
+    "testRunnerServiceAccount" : {
+      "name" : "testrunner-perf@broad-dsde-perf.iam.gserviceaccount.com",
+      "jsonKeyDirectoryPath" : "test-runner/src/main/resources/rendered",
+      "jsonKeyFilename" : "testrunner-sa.json"
+    },
+    "testRunnerK8SServiceAccountFile" : null,
+    "testRunnerK8SServiceAccount" : null,
+    "deploymentScript" : {
+      "name" : "",
+      "scriptClass" : null,
+      "parameters" : [ "{}" ]
+    },
+    "skipKubernetes" : true,
+    "skipDeployment" : true,
+    "versionScripts" : null
+  },
+  "kubernetes" : {
+    "numberOfInitialPods" : null
+  },
+  "application" : {
+    "maxStairwayThreads" : 20,
+    "maxBulkFileLoad" : 1000000,
+    "maxBulkFileLoadArray" : 1000000,
+    "loadConcurrentFiles" : 80,
+    "loadConcurrentIngests" : 2,
+    "loadDriverWaitSeconds" : 1,
+    "loadHistoryCopyChunkSize" : 1000,
+    "loadHistoryWaitSeconds" : 2
+  },
+  "testScripts" : [ {
+    "name" : "GetSamSystemStatus",
+    "numberOfUserJourneyThreadsToRun" : 10,
+    "userJourneyThreadPoolSize" : 2,
+    "expectedTimeForEach" : 5,
+    "expectedTimeForEachUnit" : "SECONDS",
+    "expectedTimeForEachUnitObj" : "SECONDS",
+    "description" : "GetSamSystemStatus",
+    "parameters" : [ "{}" ]
+  } ],
+  "testUsers" : [ ],
+  "disruptiveScript" : null
+}
+22:54:53.054 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Deployment: Skipping deployment
+22:54:53.054 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Kubernetes: Skipping Kubernetes configuration post-deployment
+22:54:53.054 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Version: Skipping version determination
+22:54:53.056 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test Scripts: Fetching instance of each class, setting billing account and parameters
+22:54:53.056 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test Scripts: Calling the setup methods
+22:54:53.056 [sbt-bg-threads-1] INFO scripts.testscripts.GetSamSystemStatus - setup
+22:54:53.056 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test Scripts: Creating a thread pool for each TestScript and kicking off the user journeys
+22:54:53.057 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test Scripts: Waiting until all threads either finish or time out
+22:54:53.253 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+22:54:53.253 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)22:54:53.258 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:54:53.259 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:54:53.260 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+22:54:53.260 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+22:54:53.301 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:54:53.305 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+22:54:53.948 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:54:53.948 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:54:54.076 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:54:54.076 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:54:54.076 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:54:54.076 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:54:54.076 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:54:54.077 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:54:54.077 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:54:54.077 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:54:54.077 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:54:54.077 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:54:54.078 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:54:54.078 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:54:54.078 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:54:54.078 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:54:56.078 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:54:56.078 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:54:58.084 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)22:54:58.084 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:54:58.085 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:54:58.085 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:54:58.086 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+22:54:58.086 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+22:54:58.089 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:54:58.091 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+22:54:58.337 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:54:58.337 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:54:58.453 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:54:58.453 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:54:58.454 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:54:58.454 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:54:58.454 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:54:58.454 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:54:58.454 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:54:58.454 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:54:58.455 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:54:58.455 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:54:58.455 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:54:58.455 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:54:58.455 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:54:58.455 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:00.459 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:00.459 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:02.461 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+java.lang.Exception: Service hanged
+22:55:02.461 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:55:02.462 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:55:02.462 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:55:02.462 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+22:55:02.463 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)22:55:02.465 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:55:02.467 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+22:55:02.715 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:55:02.715 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:55:02.827 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:55:02.827 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:55:02.827 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:55:02.827 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:55:02.827 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:55:02.827 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:55:02.827 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:55:02.828 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:55:02.828 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:55:02.828 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:55:02.828 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:55:02.828 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:55:02.828 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:02.828 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:04.833 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:04.833 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:06.838 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+22:55:06.838 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged22:55:06.838 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:55:06.839 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:55:06.839 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)22:55:06.839 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged22:55:06.840 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:55:06.844 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+22:55:07.075 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:55:07.086 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:55:07.195 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:55:07.195 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:55:07.195 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:55:07.195 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:55:07.195 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:55:07.195 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:55:07.195 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:55:07.195 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:55:07.196 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:55:07.196 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:55:07.196 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:07.196 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:55:07.196 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:55:07.196 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:09.200 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:09.200 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:11.206 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+java.lang.Exception: Service hanged22:55:11.206 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=1
+
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:55:11.207 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:55:11.207 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 1.
+22:55:11.209 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)22:55:11.211 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=2
+
+        at java.base/java.lang.Thread.run(Thread.java:829)
+java.lang.Exception: Service hanged
+        at scripts.testscripts.GetSamSystemStatus.userJourney(GetSamSystemStatus.scala:33)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:442)
+        at bio.terra.testrunner.runner.TestRunner.lambda$tryDoUserJourney$0(TestRunner.java:451)
+        at bio.terra.testrunner.runner.RetryLogic.retry(RetryLogic.java:24)
+        at bio.terra.testrunner.runner.TestRunner.tryDoUserJourney(TestRunner.java:448)
+        at bio.terra.testrunner.runner.TestRunner.access$000(TestRunner.java:27)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:427)
+        at bio.terra.testrunner.runner.TestRunner$UserJourneyThread.call(TestRunner.java:401)
+        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)22:55:11.212 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+        at java.base/java.lang.Thread.run(Thread.java:829)
+22:55:11.215 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - Retry attempt 2.
+22:55:11.489 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:55:11.489 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - systems: {GooglePubSub={ok=true}, Database={ok=true}, GoogleGroups={ok=true}, GoogleIam={ok=true}, OpenDJ={ok=true}}
+22:55:11.589 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:55:11.589 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:55:11.589 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:55:11.589 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:55:11.589 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:55:11.590 [pool-9-thread-2] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:55:11.590 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:11.611 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - Attempt=3 passed
+22:55:11.611 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'Database' passed
+22:55:11.612 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'OpenDJ' passed
+22:55:11.612 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GooglePubSub' passed
+22:55:11.612 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleIam' passed
+22:55:11.613 [pool-9-thread-1] INFO scripts.testscripts.GetSamSystemStatus - System 'GoogleGroups' passed
+22:55:11.613 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:13.592 [pool-9-thread-2] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:13.614 [pool-9-thread-1] INFO bio.terra.testrunner.runner.RetryLogic - 1 retry attempt(s) left. Waiting for 2000 milliseconds before exiting or next retry.
+22:55:15.619 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test Scripts: Compiling the results from all thread pools
+22:55:15.650 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test Scripts: Calling the cleanup methods
+22:55:15.650 [sbt-bg-threads-1] INFO scripts.testscripts.GetSamSystemStatus - cleanup
+22:55:15.650 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Deployment: Skipping deployment teardown
+22:55:15.651 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - ==== TEST RUN RESULTS (1) GetSamSystemStatus ====
+22:55:15.654 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - {
+  "id" : "d193105c-7261-4b04-ae7c-84785335c597",
+  "startTime" : 1658717693054,
+  "startUserJourneyTime" : 1658717693056,
+  "endUserJourneyTime" : 1658717715619,
+  "endTime" : 1658717715651,
+  "testScriptResultSummaries" : [ {
+    "testScriptName" : "GetSamSystemStatus",
+    "testScriptDescription" : "GetSamSystemStatus",
+    "elapsedTimeStatistics" : {
+      "min" : 4368.753777,
+      "max" : 5023.447779,
+      "mean" : 4509.5419685,
+      "standardDeviation" : 271.1612240618952,
+      "median" : 4377.1510755,
+      "percentile95" : 5023.447779,
+      "percentile99" : 5023.447779,
+      "sum" : 45095.419685
+    },
+    "totalRun" : 10,
+    "numCompleted" : 10,
+    "numExceptionsThrown" : 0,
+    "isFailure" : false
+  } ],
+  "startTimestamp" : "2022-07-25T02:54:53.0000054Z",
+  "startUserJourneyTimestamp" : "2022-07-25T02:54:53.0000056Z",
+  "endUserJourneyTimestamp" : "2022-07-25T02:55:15.0000619Z",
+  "endTimestamp" : "2022-07-25T02:55:15.0000651Z",
+  "testSuiteName" : "GENERATED_SingleTestSuite",
+  "githubRunId" : null,
+  "githubRepository" : null,
+  "githubServerUrl" : null
+}
+22:55:15.655 [sbt-bg-threads-1] DEBUG bio.terra.testrunner.runner.TestRunner - outputDirectoryCreated /tmp/scala-testrunner: false
+22:55:15.655 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test run results written to directory: /tmp/scala-testrunner
+22:55:15.668 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Rendered test configuration written to file: RENDERED_testConfiguration.json
+22:55:15.673 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - All user journey results written to file: RAWDATA_userJourneyResults.json
+22:55:15.675 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test run summary written to file: SUMMARY_testRun.json
+22:55:15.689 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Test run full output written to file: FULL_testRunOutput.json
+22:55:15.690 [sbt-bg-threads-1] INFO bio.terra.testrunner.runner.TestRunner - Version script result written to file: ENV_versionResult.json
+PASSED test configurations
+GetSamSystemStatus
+
+FAILED test configurations
+
+[success] Total time: 30 s, completed Jul 24, 2022, 10:55:20 PM
+```
+
 ### Summary
 
 The following table illustrates sample code for version `0.1.6-SNAPSHOT` of `Test Runner Framework`. The Releases section has the details on all available versions.
