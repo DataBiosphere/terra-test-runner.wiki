@@ -1087,7 +1087,9 @@ The following screenshots show a new test class `GetProxyGroup` that requires us
 
 !['Test User Authentication'](https://drive.google.com/uc?export=view&id=194gNwa97-0s-k_THU4eSEEOY2Cy7AMNk)
 
-First we need to add `Google OAuth Client` library to `build.sbt`.
+First we need to update `build.sbt` by including the `Google OAuth Client` in `libraryDependencies`. Save the new `build.sbt` and reload it in `Build tool window`.
+
+`"com.google.auth" % "google-auth-library-oauth2-http" % "1.8.1"`
 
 `build.sbt`
 ```scala
@@ -1109,7 +1111,7 @@ lazy val testRunner = project
     resolvers ++= commonResolvers,
     libraryDependencies ++= Seq(
       "org.broadinstitute.dsde.workbench" % "sam-client_2.13" % samVersion,
-      **"com.google.auth" % "google-auth-library-oauth2-http" % "1.8.1",**
+      "com.google.auth" % "google-auth-library-oauth2-http" % "1.8.1",
       "bio.terra" % "terra-test-runner" % testRunnerVersion
     )
   )
@@ -1130,6 +1132,56 @@ sys.env.getOrElse("JAVA_OPTS", "").split(" ").toSeq.map { opt =>
 }
 
 addCompilerPlugin("com.olegpy" %% "better-monadic-for" % "0.3.1")
+```
+
+Manually create `testrunner.sh` under `scripts` directory and use the code below. 
+
+`scripts/testrunner.sh`
+```bash
+#!/bin/bash
+
+set -eux
+
+VAULT_TOKEN=${1:-$(cat "$HOME"/.vault-token)}
+
+DSDE_TOOLBOX_DOCKER_IMAGE=broadinstitute/dsde-toolbox:consul-0.20.0
+
+SAM_ACCOUNT_VAULT_PATH=secret/dsde/firecloud/qa/sam/sam-account.json
+FIRECLOUD_ACCOUNT_VAULT_PATH=secret/dsde/firecloud/qa/common/firecloud-account.json
+
+docker run --rm -e VAULT_TOKEN="${VAULT_TOKEN}" \
+    $DSDE_TOOLBOX_DOCKER_IMAGE \
+    vault read -format=json "${SAM_ACCOUNT_VAULT_PATH}" \
+    | jq -r .data > test-runner/src/main/resources/rendered/sam-qa.json
+
+docker run --rm -e VAULT_TOKEN="${VAULT_TOKEN}" \
+    $DSDE_TOOLBOX_DOCKER_IMAGE \
+    vault read -format=json "${FIRECLOUD_ACCOUNT_VAULT_PATH}" \
+    | jq -r .data > test-runner/src/main/resources/rendered/firecloud-qa.json
+```
+
+Open a shell and run `./scripts/testrunner.sh` to download `firecloud-qa.json` into `test-runner/src/main/resources/rendered` directory.
+
+Now manually create the following files.
+
+ * `test-runner/src/main/resources/serviceaccounts/firecloud-qa.json`
+ * `test-runner/src/main/resources/testusers/harry-potter-qa.json`
+
+`test-runner/src/main/resources/serviceaccounts/firecloud-qa.json`
+```json
+{
+  "name": "firecloud-qa@broad-dsde-qa.iam.gserviceaccount.com",
+  "jsonKeyFilename": "firecloud-qa.json",
+  "jsonKeyDirectoryPath": "test-runner/src/main/resources/rendered"
+}
+```
+`test-runner/src/main/resources/testusers/harry-potter-qa.json`
+```json
+{
+  "name": "Harry Potter",
+  "userEmail": "harry.potter@quality.firecloud.org",
+  "delegatorServiceAccountFile": "firecloud-qa.json"
+}
 ```
 
 ### Summary
